@@ -136,7 +136,8 @@ var WidgetFog = (function () {
   // limits: the edge of each model's area, in its color.
   var opts = { opacity: 0.85, color: '#eef1f4', limits: false, d2Line: '#ff8c42', euLine: '#5aa9ff' };
 
-  // ICON-EU's runs, as the bucket held them on 2026-11-27: one every 3 h,
+  // ICON-EU's runs, as the bucket held them on 2026-11-27 (and its native
+  // folder on 2026-12-02): one every 3 h,
   // its files every hour up to 30 h (not one of WidgetModels: the wind and
   // the temperature do not take it).
   var HOUR = 3600e3, EU_EVERY = 3, EU_RANGE = 30, EU_SCAN = 96;
@@ -357,7 +358,9 @@ var WidgetFog = (function () {
   var Frames = WidgetAnim.Frames;
   function copy(o) { var c = {}; for (var k in o) c[k] = o[k]; return c; }
   var FIELD = {
-    id: 'fog', store: 'fog-icon-d2-sat-1', vars: VARS,
+    // Pictures read from ICON's native grid (glue-native.js) since 2026-12-02:
+    // a new name, so none of the lat-lon files' pictures is mixed in.
+    id: 'fog', store: 'fog-icon-native-1', vars: VARS,
     // 8 variables a file of 0.9 million points: one read at a time.
     parallel: 1,
     read: readFile,
