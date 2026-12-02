@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Advanced Weather Widget\n"
 "Report-Msgid-Bugs-To: https://github.com/pnedyalkov91/advanced-weather-"
 "widget/issues\n"
-"POT-Creation-Date: 2026-12-02 19:08+0100\n"
+"POT-Creation-Date: 2026-12-02 19:27+0100\n"
 "PO-Revision-Date: 2026-11-20 10:00+0100\n"
 "Last-Translator: rcspam\n"
 "Language-Team: French\n"
@@ -150,7 +150,7 @@ msgstr ""
 msgid "%1. Right-click to copy or paste it."
 msgstr "%1. Clic droit pour la copier ou la coller."
 
-#: contents/ui/components/WeatherMapView.qml:1929
+#: contents/ui/components/WeatherMapView.qml:1930
 msgid "%1/%2 · %3 fps"
 msgstr "%1/%2 · %3 im/s"
 
@@ -289,6 +289,16 @@ msgstr "5 j"
 #: contents/ui/components/WeatherMapView.qml:1042
 msgid "6 d"
 msgstr "6 j"
+
+#: contents/ui/components/weathermap/HelpPanel.qml:101
+msgid ""
+"6 days ahead and the days kept before. ICON-D2 for 48 hours (ICON-EU around "
+"it for 30 hours), then ECMWF, coarser (25 km): the legend names the models "
+"of the hour shown."
+msgstr ""
+"6 jours à venir et les jours gardés avant. ICON-D2 sur 48 heures (ICON-EU "
+"autour sur 30 heures), puis ECMWF, moins précis (25 km) : la légende donne "
+"les modèles de l'heure affichée."
 
 #: contents/ui/config/tabs/ConfigMiscTab.qml:194
 msgid "68°F"
@@ -530,7 +540,7 @@ msgstr "AQHI"
 msgid "AQI"
 msgstr "IQA"
 
-#: contents/ui/components/WeatherMapView.qml:1315
+#: contents/ui/components/WeatherMapView.qml:1316
 msgctxt "@label the map pointer is above the low cloud, %1 its top"
 msgid "Above the low cloud (top about %1)"
 msgstr "Au-dessus de la grisaille (sommet vers %1 d'altitude)"
@@ -2013,7 +2023,7 @@ msgstr "Double température"
 
 #: contents/ui/components/weathermap/HelpPanel.qml:122
 #: contents/ui/components/WeatherMapView.qml:913
-#: contents/ui/components/WeatherMapView.qml:1317
+#: contents/ui/components/WeatherMapView.qml:1318
 msgid "Dust"
 msgstr "Poussières"
 
@@ -2025,6 +2035,11 @@ msgstr "Néerlandais"
 #: contents/ui/HistoryView.qml:191
 msgid "E"
 msgstr "E"
+
+#: contents/ui/components/WeatherMapView.qml:1313
+msgctxt "@label legend of the fog layer: the model drawn past ICON's files"
+msgid "ECMWF 25 km, coarser"
+msgstr "ECMWF 25 km, moins précis"
 
 #: contents/ui/main.qml:2526
 msgctxt "Alert severity"
@@ -2409,8 +2424,8 @@ msgid "Fog"
 msgstr "Brouillard"
 
 #: contents/ui/components/weathermap/LayerPanel.qml:988
-msgid "Fog (ICON-D2, ICON-EU)"
-msgstr "Brouillard (ICON-D2, ICON-EU)"
+msgid "Fog (ICON-D2, ICON-EU, ECMWF)"
+msgstr "Brouillard (ICON-D2, ICON-EU, ECMWF)"
 
 #: contents/ui/components/WeatherMapView.qml:1311
 msgctxt "@label legend of the fog layer"
@@ -3625,12 +3640,12 @@ msgstr "Sommet de la grisaille"
 msgid "Low cloud top (AROME)"
 msgstr "Sommet de la grisaille (AROME)"
 
-#: contents/ui/components/WeatherMapView.qml:1313
+#: contents/ui/components/WeatherMapView.qml:1314
 msgctxt "@label low cloud at the map pointer, %1 its top"
 msgid "Low cloud, top about %1"
 msgstr "Grisaille, sommet vers %1 d'altitude"
 
-#: contents/ui/components/WeatherMapView.qml:1316
+#: contents/ui/components/WeatherMapView.qml:1317
 msgctxt "@label low cloud at the map pointer"
 msgid "Low cloud: thick, no top under 3000 m"
 msgstr "Grisaille épaisse, pas de sommet sous 3 000 m"
@@ -4642,7 +4657,7 @@ msgstr ""
 "Choisissez un point précis sur la carte pour une prévision plus locale, "
 "comme votre pâté de maisons ou un repère spécifique."
 
-#: contents/ui/components/WeatherMapView.qml:1933
+#: contents/ui/components/WeatherMapView.qml:1934
 msgid ""
 "Pictures loaded / pictures in the range<br>Pictures per second at most, set "
 "in the settings of the column"
@@ -6305,7 +6320,7 @@ msgstr ""
 "Les prévisions géomagnétiques (Kp/G) ne sont disponibles que jusqu'à 3 jours "
 "à l'avance"
 
-#: contents/ui/components/WeatherMapView.qml:1963
+#: contents/ui/components/WeatherMapView.qml:1964
 msgid ""
 "The global model, then the finer regional<br>ones drawn over it in this view"
 msgstr ""
@@ -6363,7 +6378,7 @@ msgstr ""
 "La carte nécessite QtWebEngine, qui n'est pas installé. Vous pouvez toujours "
 "rechercher une localisation ci-dessus."
 
-#: contents/ui/components/WeatherMapView.qml:1904
+#: contents/ui/components/WeatherMapView.qml:1905
 msgid "The map page needs WebGL, which this graphics setup does not offer."
 msgstr ""
 "La page de la carte a besoin de WebGL, que cette configuration graphique "
@@ -6409,7 +6424,7 @@ msgstr ""
 msgid "The two clocks: how far back and how far ahead"
 msgstr "Les deux horloges : jusqu'où en arrière et en avant"
 
-#: contents/ui/components/WeatherMapView.qml:1903
+#: contents/ui/components/WeatherMapView.qml:1904
 msgid "The weather maps cannot play here"
 msgstr "Les cartes météo ne peuvent pas s'animer ici"
 
@@ -6775,7 +6790,7 @@ msgid "Unable to detect location. All methods failed."
 msgstr ""
 "Impossible de détecter la localisation. Toutes les méthodes ont échoué."
 
-#: contents/ui/components/WeatherMapView.qml:1314
+#: contents/ui/components/WeatherMapView.qml:1315
 msgctxt "@label the map pointer is under the low cloud, %1 its top"
 msgid "Under the low cloud (top about %1)"
 msgstr "Sous la grisaille (sommet vers %1 d'altitude)"
@@ -7064,7 +7079,7 @@ msgstr "Alertes météo"
 msgid "Weather Alerts Provider"
 msgstr "Fournisseur d'alertes météo"
 
-#: contents/ui/components/WeatherMapView.qml:1615
+#: contents/ui/components/WeatherMapView.qml:1616
 msgid "Weather Map"
 msgstr "Carte météo"
 
@@ -7228,11 +7243,12 @@ msgid ""
 "thicker the veil, the higher the chance of fog. ICON-D2 (DWD, about 2 km) "
 "over France but the Pyrenees, the Alps, Germany and around; ICON-EU (DWD, "
 "about 7 km) over the rest of Europe. Checked against 27 mountain stations: "
-"about 8 fog hours out of 10 seen with ICON-D2, a little less with ICON-EU. "
-"The models of other parts of the world did much worse, so the layer stops at "
-"Europe. Heavy snow also lowers the visibility, fog or not. The option 'Model "
-"boundaries' draws the edge of each model's area. Ctrl over the map: the "
-"chance of fog at that point."
+"about 8 fog hours out of 10 seen with ICON-D2, a little less with ICON-EU, 7 "
+"with ECMWF, which also draws more fog where there is none. The models of "
+"other parts of the world did much worse, so the layer stops at Europe. Heavy "
+"snow also lowers the visibility, fog or not. The option 'Model boundaries' "
+"draws the edge of each model's area. Ctrl over the map: the chance of fog at "
+"that point."
 msgstr ""
 "Le brouillard au sol, point par point du relief : l'humidité du modèle à "
 "l'altitude de chaque point, comptée sur la glace quand il gèle, avec l'air "
@@ -7241,10 +7257,11 @@ msgstr ""
 "sur la France sauf les Pyrénées, les Alpes, l'Allemagne et autour ; ICON-EU "
 "(DWD, 7 km environ) sur le reste de l'Europe. Comparé à 27 stations de "
 "montagne : environ 8 heures de brouillard sur 10 vues avec ICON-D2, un peu "
-"moins avec ICON-EU. Les modèles des autres régions du monde ont fait bien "
-"moins bien, le calque s'arrête donc à l'Europe. Une forte neige fait aussi "
-"baisser la visibilité, brouillard ou non. L'option « Limites des modèles » "
-"trace le bord de la zone de chaque modèle. Ctrl sur la carte : le risque de "
+"moins avec ICON-EU, 7 avec ECMWF, qui met aussi plus de brouillard là où il "
+"n'y en a pas. Les modèles des autres régions du monde ont fait bien moins "
+"bien, le calque s'arrête donc à l'Europe. Une forte neige fait aussi baisser "
+"la visibilité, brouillard ou non. L'option « Limites des modèles » trace le "
+"bord de la zone de chaque modèle. Ctrl sur la carte : le risque de "
 "brouillard à cet endroit."
 
 #: contents/ui/components/WeatherMapView.qml:935
@@ -7866,14 +7883,6 @@ msgstr "allume ou éteint le calque."
 msgid "system location"
 msgstr "localisation système"
 
-#: contents/ui/components/weathermap/HelpPanel.qml:101
-msgid ""
-"the 48 hours of ICON-D2 ahead (30 hours of ICON-EU around it), and the days "
-"kept before. Further on the pictures stay empty."
-msgstr ""
-"les 48 heures à venir d'ICON-D2 (30 heures d'ICON-EU autour), et les jours "
-"gardés avant. Au-delà, les images restent vides."
-
 #: contents/ui/components/weathermap/HelpPanel.qml:104
 msgid ""
 "the 51 hours of AROME ahead, and the days kept before. Further on the "
@@ -8096,6 +8105,42 @@ msgstr "×%1"
 msgctxt "night lights density, as a multiple"
 msgid "×%1"
 msgstr "×%1"
+
+#~ msgid "Fog (ICON-D2, ICON-EU)"
+#~ msgstr "Brouillard (ICON-D2, ICON-EU)"
+
+#~ msgid ""
+#~ "Whether the ground is in the cloud, point by point of the relief: the "
+#~ "humidity of the model at the height of each point, counted over ice when "
+#~ "it freezes, with the air pushed up the slopes when it is not stable. The "
+#~ "thicker the veil, the higher the chance of fog. ICON-D2 (DWD, about 2 km) "
+#~ "over France but the Pyrenees, the Alps, Germany and around; ICON-EU (DWD, "
+#~ "about 7 km) over the rest of Europe. Checked against 27 mountain "
+#~ "stations: about 8 fog hours out of 10 seen with ICON-D2, a little less "
+#~ "with ICON-EU. The models of other parts of the world did much worse, so "
+#~ "the layer stops at Europe. Heavy snow also lowers the visibility, fog or "
+#~ "not. The option 'Model boundaries' draws the edge of each model's area. "
+#~ "Ctrl over the map: the chance of fog at that point."
+#~ msgstr ""
+#~ "Le brouillard au sol, point par point du relief : l'humidité du modèle à "
+#~ "l'altitude de chaque point, comptée sur la glace quand il gèle, avec "
+#~ "l'air qui monte le long des pentes quand il n'est pas stable. Plus le "
+#~ "voile est épais, plus le risque de brouillard est grand. ICON-D2 (DWD, 2 "
+#~ "km environ) sur la France sauf les Pyrénées, les Alpes, l'Allemagne et "
+#~ "autour ; ICON-EU (DWD, 7 km environ) sur le reste de l'Europe. Comparé à "
+#~ "27 stations de montagne : environ 8 heures de brouillard sur 10 vues avec "
+#~ "ICON-D2, un peu moins avec ICON-EU. Les modèles des autres régions du "
+#~ "monde ont fait bien moins bien, le calque s'arrête donc à l'Europe. Une "
+#~ "forte neige fait aussi baisser la visibilité, brouillard ou non. L'option "
+#~ "« Limites des modèles » trace le bord de la zone de chaque modèle. Ctrl "
+#~ "sur la carte : le risque de brouillard à cet endroit."
+
+#~ msgid ""
+#~ "the 48 hours of ICON-D2 ahead (30 hours of ICON-EU around it), and the "
+#~ "days kept before. Further on the pictures stay empty."
+#~ msgstr ""
+#~ "les 48 heures à venir d'ICON-D2 (30 heures d'ICON-EU autour), et les "
+#~ "jours gardés avant. Au-delà, les images restent vides."
 
 #~ msgid ""
 #~ "switch radar, satellite, wind, isobars, precipitation, clouds, "

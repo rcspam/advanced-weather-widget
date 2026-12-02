@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Advanced Weather Widget\n"
 "Report-Msgid-Bugs-To: https://github.com/pnedyalkov91/advanced-weather-widget/issues\n"
-"POT-Creation-Date: 2026-12-02 19:08+0100\n"
+"POT-Creation-Date: 2026-12-02 19:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -150,7 +150,7 @@ msgstr ""
 msgid "%1. Right-click to copy or paste it."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1929
+#: contents/ui/components/WeatherMapView.qml:1930
 msgid "%1/%2 · %3 fps"
 msgstr ""
 
@@ -277,6 +277,10 @@ msgstr ""
 
 #: contents/ui/components/WeatherMapView.qml:1042
 msgid "6 d"
+msgstr ""
+
+#: contents/ui/components/weathermap/HelpPanel.qml:101
+msgid "6 days ahead and the days kept before. ICON-D2 for 48 hours (ICON-EU around it for 30 hours), then ECMWF, coarser (25 km): the legend names the models of the hour shown."
 msgstr ""
 
 #: contents/ui/config/tabs/ConfigMiscTab.qml:194
@@ -418,7 +422,7 @@ msgstr ""
 msgid "AQI"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1315
+#: contents/ui/components/WeatherMapView.qml:1316
 msgctxt "@label the map pointer is above the low cloud, %1 its top"
 msgid "Above the low cloud (top about %1)"
 msgstr ""
@@ -1742,7 +1746,7 @@ msgstr ""
 
 #: contents/ui/components/weathermap/HelpPanel.qml:122
 #: contents/ui/components/WeatherMapView.qml:913
-#: contents/ui/components/WeatherMapView.qml:1317
+#: contents/ui/components/WeatherMapView.qml:1318
 msgid "Dust"
 msgstr ""
 
@@ -1753,6 +1757,11 @@ msgstr ""
 #: contents/ui/components/WeatherMapView.qml:1290
 #: contents/ui/HistoryView.qml:191
 msgid "E"
+msgstr ""
+
+#: contents/ui/components/WeatherMapView.qml:1313
+msgctxt "@label legend of the fog layer: the model drawn past ICON's files"
+msgid "ECMWF 25 km, coarser"
 msgstr ""
 
 #: contents/ui/main.qml:2526
@@ -2107,7 +2116,7 @@ msgid "Fog"
 msgstr ""
 
 #: contents/ui/components/weathermap/LayerPanel.qml:988
-msgid "Fog (ICON-D2, ICON-EU)"
+msgid "Fog (ICON-D2, ICON-EU, ECMWF)"
 msgstr ""
 
 #: contents/ui/components/WeatherMapView.qml:1311
@@ -3208,12 +3217,12 @@ msgstr ""
 msgid "Low cloud top (AROME)"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1313
+#: contents/ui/components/WeatherMapView.qml:1314
 msgctxt "@label low cloud at the map pointer, %1 its top"
 msgid "Low cloud, top about %1"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1316
+#: contents/ui/components/WeatherMapView.qml:1317
 msgctxt "@label low cloud at the map pointer"
 msgid "Low cloud: thick, no top under 3000 m"
 msgstr ""
@@ -4146,7 +4155,7 @@ msgstr ""
 msgid "Pick an exact spot on the map for a more local forecast, such as your neighborhood block or a specific landmark."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1933
+#: contents/ui/components/WeatherMapView.qml:1934
 msgid "Pictures loaded / pictures in the range<br>Pictures per second at most, set in the settings of the column"
 msgstr ""
 
@@ -5620,7 +5629,7 @@ msgstr ""
 msgid "The geomagnetic (Kp/G) forecast is only available up to 3 days ahead"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1963
+#: contents/ui/components/WeatherMapView.qml:1964
 msgid "The global model, then the finer regional<br>ones drawn over it in this view"
 msgstr ""
 
@@ -5652,7 +5661,7 @@ msgstr ""
 msgid "The map needs QtWebEngine, which is not installed. You can still search for a location above."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1904
+#: contents/ui/components/WeatherMapView.qml:1905
 msgid "The map page needs WebGL, which this graphics setup does not offer."
 msgstr ""
 
@@ -5676,7 +5685,7 @@ msgstr ""
 msgid "The two clocks: how far back and how far ahead"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1903
+#: contents/ui/components/WeatherMapView.qml:1904
 msgid "The weather maps cannot play here"
 msgstr ""
 
@@ -5998,7 +6007,7 @@ msgstr ""
 msgid "Unable to detect location. All methods failed."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1314
+#: contents/ui/components/WeatherMapView.qml:1315
 msgctxt "@label the map pointer is under the low cloud, %1 its top"
 msgid "Under the low cloud (top about %1)"
 msgstr ""
@@ -6283,7 +6292,7 @@ msgstr ""
 msgid "Weather Alerts Provider"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1615
+#: contents/ui/components/WeatherMapView.qml:1616
 msgid "Weather Map"
 msgstr ""
 
@@ -6413,7 +6422,7 @@ msgid "Wheel"
 msgstr ""
 
 #: contents/ui/components/weathermap/HelpPanel.qml:102
-msgid "Whether the ground is in the cloud, point by point of the relief: the humidity of the model at the height of each point, counted over ice when it freezes, with the air pushed up the slopes when it is not stable. The thicker the veil, the higher the chance of fog. ICON-D2 (DWD, about 2 km) over France but the Pyrenees, the Alps, Germany and around; ICON-EU (DWD, about 7 km) over the rest of Europe. Checked against 27 mountain stations: about 8 fog hours out of 10 seen with ICON-D2, a little less with ICON-EU. The models of other parts of the world did much worse, so the layer stops at Europe. Heavy snow also lowers the visibility, fog or not. The option 'Model boundaries' draws the edge of each model's area. Ctrl over the map: the chance of fog at that point."
+msgid "Whether the ground is in the cloud, point by point of the relief: the humidity of the model at the height of each point, counted over ice when it freezes, with the air pushed up the slopes when it is not stable. The thicker the veil, the higher the chance of fog. ICON-D2 (DWD, about 2 km) over France but the Pyrenees, the Alps, Germany and around; ICON-EU (DWD, about 7 km) over the rest of Europe. Checked against 27 mountain stations: about 8 fog hours out of 10 seen with ICON-D2, a little less with ICON-EU, 7 with ECMWF, which also draws more fog where there is none. The models of other parts of the world did much worse, so the layer stops at Europe. Heavy snow also lowers the visibility, fog or not. The option 'Model boundaries' draws the edge of each model's area. Ctrl over the map: the chance of fog at that point."
 msgstr ""
 
 #: contents/ui/components/WeatherMapView.qml:935
@@ -6970,10 +6979,6 @@ msgstr ""
 
 #: contents/ui/config/configLocation.qml:1025
 msgid "system location"
-msgstr ""
-
-#: contents/ui/components/weathermap/HelpPanel.qml:101
-msgid "the 48 hours of ICON-D2 ahead (30 hours of ICON-EU around it), and the days kept before. Further on the pictures stay empty."
 msgstr ""
 
 #: contents/ui/components/weathermap/HelpPanel.qml:104
