@@ -985,7 +985,7 @@ Rectangle {
             MapLayerRow {
                 id: fogRow
                 layerId: "fog"
-                title: i18n("Fog (ICON-D2, ICON-EU)")
+                title: i18n("Fog (ICON-D2, ICON-EU, ECMWF)")
                 iconName: "brouillard-glyph"
                 iconMask: true
                 hasLegend: true

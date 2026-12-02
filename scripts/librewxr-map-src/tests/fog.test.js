@@ -138,3 +138,49 @@ test('the sea of a ground: NaN as ICON-D2 gives it, -999 as ICON-EU does', () =>
   assert.ok(Number.isNaN(g[1]) && Number.isNaN(g[2]));
   assert.deepEqual([g[0], g[3], g[4]], [120, -0.5, 3000]);
 });
+
+test('ECMWF cut to the box of ICON-EU, from its world grid (south row first, from 180 W)', () => {
+  const B = F.EC_BOX;
+  assert.equal(B.west + (B.nx - 1) * B.dLon, F.EU_BOX.west + (F.EU_BOX.nx - 1) * F.EU_BOX.dLon);
+  assert.equal(B.south + (B.ny - 1) * B.dLat, F.EU_BOX.south + (F.EU_BOX.ny - 1) * F.EU_BOX.dLat);
+  assert.equal(B.west, F.EU_BOX.west); assert.equal(B.south, F.EU_BOX.south);
+  // A world grid where each point holds its latitude * 1000 + its longitude.
+  const nx = 1440, ny = 721, w = new Float32Array(nx * ny);
+  for (let r = 0; r < ny; r++) for (let c = 0; c < nx; c++) w[r * nx + c] = (-90 + r * 0.25) * 1000 + (-180 + c * 0.25);
+  const v = F.cropWorld(w, B);
+  assert.equal(v.length, B.nx * B.ny);
+  near(v[0], 29.5 * 1000 - 23.5, 1e-3);
+  near(v[B.nx - 1], 29.5 * 1000 + 62.5, 1e-3);
+  near(v[(B.ny - 1) * B.nx + 3], 70.5 * 1000 - 23.5 + 0.75, 1e-2);
+});
+
+test('a file of ECMWF packed with tiles of one cell: its levels at its own 25 km', () => {
+  const nx = 3, ny = 2, n = nx * ny, fill = (v) => new Float32Array(n).fill(v);
+  const data = [fill(95), fill(-8), fill(90), fill(60), fill(40), fill(1450), fill(-6), fill(-15)];
+  data[5][4] = 1600;
+  const [cells, tiles] = F.pack(data, fill(600), nx, ny, 1);
+  assert.equal(tiles.length, 6 * n);
+  const u = F.unpack([cells, tiles]);
+  near(u.ta[4 * 4], 1600, 1);
+  near(u.ta[4 * 3], 1450, 1);
+  // read back at that cell
+  const g = { box: { nx, ny, west: 0, south: 0, dLon: 1, dLat: 1, t: 1 }, values: u };
+  near(F.columnAt(g, fill(600), 1, 1).z850, 1600, 1);
+  near(F.columnAt(g, fill(600), 1, 0).z850, 1450, 1);
+});
+
+test('the models drawn at an hour: ICON-D2 and ICON-EU while they have their files, ECMWF past them', () => {
+  const full = { fade: 1 }, ending = { fade: 0.4 };
+  assert.deepEqual(F.inUse({ d2: full, eu: full }), { inner: 'd2', outer: 'eu' });
+  assert.deepEqual(F.inUse({ d2: full, eu: ending }), { inner: 'd2', outer: 'ec' });   // past ICON-EU's 30 h
+  assert.deepEqual(F.inUse({ d2: full, eu: null }), { inner: 'd2', outer: 'ec' });
+  assert.deepEqual(F.inUse({ d2: ending, eu: null }), { inner: null, outer: 'ec' });   // past ICON-D2's 48 h
+  assert.deepEqual(F.inUse({}), { inner: null, outer: 'ec' });
+});
+
+test('the column around ICON-D2 named after the outer model', () => {
+  const nx = 4, ny = 4, n = nx * ny, data = [95, 5, 90, 60, 40, 1450, 1, -6].map((v) => new Float32Array(n).fill(v));
+  const g = { box: { nx, ny, west: 0, south: 0, dLon: 1, dLat: 1 }, values: F.unpack(F.pack(data, null, nx, ny)) };
+  assert.equal(F.pickColumn(null, null, g, null, 1, 1, 'ec').model, 'ec');
+  assert.equal(F.pickColumn(null, null, g, null, 1, 1).model, 'eu');
+});
