@@ -532,7 +532,7 @@ Rectangle {
                             disabled: panel.map.disabledLayers
                             labels: ({
                                 wind: i18n("Wind"), radar: i18n("Radar"), satellite: i18n("Satellite"),
-                                precipitation: i18n("Precipitation"), clouds: i18n("Cloud cover"), temperature: i18n("Temperature"),
+                                precipitation: i18n("Precipitation"), clouds: i18n("Cloud cover"), fog: i18n("Fog"), stratus: i18n("Low cloud"), temperature: i18n("Temperature"),
                                 pressure: i18n("Pressure"), isobars: i18n("Isobars"), humidity: i18n("Relative humidity"), dewpoint: i18n("Dew point"), airquality: i18n("Air quality")
                             })
                             onOrderPicked: function (json) { panel.map.setLayerOrder(json); }
@@ -981,6 +981,29 @@ Rectangle {
                     checkedValues: panel.map.cloudLevels
                     onPicked: function (values) { panel.map.setCloudLevels(values); }
                 }
+            }
+            MapLayerRow {
+                id: fogRow
+                layerId: "fog"
+                title: i18n("Fog (ICON-D2, ICON-EU)")
+                iconName: "brouillard-glyph"
+                iconMask: true
+                hasLegend: true
+                OptSwitch {
+                    text: i18n("Model boundaries")
+                    checked: panel.map.fogLimits
+                    onToggled: {
+                        panel.map.setFogLimits(checked);
+                        checked = Qt.binding(function () { return panel.map.fogLimits; });
+                    }
+                }
+            }
+            MapLayerRow {
+                id: stratusRow
+                layerId: "stratus"
+                title: i18n("Low cloud top (AROME)")
+                iconName: "grisaille-glyph"
+                iconMask: true
             }
             MapLayerRow {
                 id: presRow

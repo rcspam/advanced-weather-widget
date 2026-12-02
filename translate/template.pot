@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Advanced Weather Widget\n"
 "Report-Msgid-Bugs-To: https://github.com/pnedyalkov91/advanced-weather-widget/issues\n"
-"POT-Creation-Date: 2026-11-29 10:00+0100\n"
+"POT-Creation-Date: 2026-12-02 11:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,12 +77,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: contents/ui/components/weathermap/DateBox.qml:46
-#: contents/ui/components/WeatherMapView.qml:883
-#: contents/ui/components/WeatherMapView.qml:894
+#: contents/ui/components/WeatherMapView.qml:896
+#: contents/ui/components/WeatherMapView.qml:907
 msgid "%1 h"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:883
+#: contents/ui/components/WeatherMapView.qml:896
 msgid "%1 h %2"
 msgstr ""
 
@@ -107,8 +107,8 @@ msgctxt "distance of the Moon from the Earth's centre"
 msgid "%1 km"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:883
-#: contents/ui/components/WeatherMapView.qml:894
+#: contents/ui/components/WeatherMapView.qml:896
+#: contents/ui/components/WeatherMapView.qml:907
 msgid "%1 min"
 msgstr ""
 
@@ -150,7 +150,7 @@ msgstr ""
 msgid "%1. Right-click to copy or paste it."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1910
+#: contents/ui/components/WeatherMapView.qml:1929
 msgid "%1/%2 · %3 fps"
 msgstr ""
 
@@ -208,7 +208,7 @@ msgstr ""
 msgid "0 = auto. Increase if items are cut off."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1028
+#: contents/ui/components/WeatherMapView.qml:1041
 msgid "0 h"
 msgstr ""
 
@@ -216,18 +216,18 @@ msgstr ""
 msgid "1 Alert"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1028
-#: contents/ui/components/WeatherMapView.qml:1029
+#: contents/ui/components/WeatherMapView.qml:1041
+#: contents/ui/components/WeatherMapView.qml:1042
 msgid "1 d"
 msgstr ""
 
 #: contents/ui/components/weathermap/HelpPanel.qml:82
-#: contents/ui/components/WeatherMapView.qml:674
+#: contents/ui/components/WeatherMapView.qml:687
 msgid "10 m"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1028
-#: contents/ui/components/WeatherMapView.qml:1029
+#: contents/ui/components/WeatherMapView.qml:1041
+#: contents/ui/components/WeatherMapView.qml:1042
 msgid "12 h"
 msgstr ""
 
@@ -235,8 +235,8 @@ msgstr ""
 msgid "12 hours back to now, every hour."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1028
-#: contents/ui/components/WeatherMapView.qml:1029
+#: contents/ui/components/WeatherMapView.qml:1041
+#: contents/ui/components/WeatherMapView.qml:1042
 msgid "2 d"
 msgstr ""
 
@@ -248,12 +248,12 @@ msgstr ""
 msgid "2 to 6 km: they often come before rain."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1028
-#: contents/ui/components/WeatherMapView.qml:1029
+#: contents/ui/components/WeatherMapView.qml:1041
+#: contents/ui/components/WeatherMapView.qml:1042
 msgid "3 d"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:156
+#: contents/ui/components/weathermap/HelpPanel.qml:162
 msgid "3 hours. In the range of the satellite one hour, in that of the radar 10 minutes, while they are on: the button shows it. It stops on their first and last image."
 msgstr ""
 
@@ -267,15 +267,15 @@ msgstr ""
 msgid "3D Oxygen (Bundled)"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1029
+#: contents/ui/components/WeatherMapView.qml:1042
 msgid "4 d"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1028
+#: contents/ui/components/WeatherMapView.qml:1041
 msgid "5 d"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1029
+#: contents/ui/components/WeatherMapView.qml:1042
 msgid "6 d"
 msgstr ""
 
@@ -284,15 +284,15 @@ msgid "68°F"
 msgstr ""
 
 #: contents/ui/components/weathermap/HelpPanel.qml:83
-#: contents/ui/components/WeatherMapView.qml:674
+#: contents/ui/components/WeatherMapView.qml:687
 msgid "700 hPa"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1028
+#: contents/ui/components/WeatherMapView.qml:1041
 msgid "8 d"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:272
+#: contents/ui/components/weathermap/HelpPanel.qml:278
 msgctxt "@info label: text"
 msgid ": "
 msgstr ""
@@ -340,7 +340,7 @@ msgstr ""
 msgid "A graph for each detail; point at an hour to see its value in all of them"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:153
+#: contents/ui/components/weathermap/HelpPanel.qml:159
 msgid "A layer stops where its data stops."
 msgstr ""
 
@@ -397,12 +397,12 @@ msgstr ""
 msgid "AI-powered weather intelligence. API key required below."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:117
-#: contents/ui/components/WeatherMapView.qml:900
+#: contents/ui/components/weathermap/HelpPanel.qml:123
+#: contents/ui/components/WeatherMapView.qml:913
 msgid "AOD"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1267
+#: contents/ui/components/WeatherMapView.qml:1280
 msgid "API error"
 msgstr ""
 
@@ -416,6 +416,11 @@ msgstr ""
 
 #: contents/ui/js/airQuality.js:170
 msgid "AQI"
+msgstr ""
+
+#: contents/ui/components/WeatherMapView.qml:1315
+msgctxt "@label the map pointer is above the low cloud, %1 its top"
+msgid "Above the low cloud (top about %1)"
 msgstr ""
 
 #: contents/ui/DetailsView.qml:2285 contents/ui/js/spaceWeather.js:176
@@ -474,17 +479,17 @@ msgstr ""
 msgid "Air Quality:"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:101
+#: contents/ui/components/weathermap/HelpPanel.qml:107
 msgid "Air pressure brought to sea level, in hPa. Blue and purple: lows (clouds, rain, wind). Orange and red: highs (settled weather, fog in winter)."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:113
+#: contents/ui/components/weathermap/HelpPanel.qml:119
 #: contents/ui/components/weathermap/LayerPanel.qml:536
 #: contents/ui/components/weathermap/LoadBox.qml:37
 msgid "Air quality"
 msgstr ""
 
-#: contents/ui/components/weathermap/LayerPanel.qml:1054
+#: contents/ui/components/weathermap/LayerPanel.qml:1077
 msgid "Air quality (CAMS)"
 msgstr ""
 
@@ -713,7 +718,7 @@ msgstr ""
 msgid "Around midnight - "
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:170
+#: contents/ui/components/weathermap/HelpPanel.qml:176
 msgid "At the bottom left of the map, small: the pictures loaded out of those of the range, and the pictures per second at most. Under them, the models: the global one, then the finer regional ones drawn over it in this view."
 msgstr ""
 
@@ -817,8 +822,8 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
-#: contents/ui/components/weathermap/DateBox.qml:150
-#: contents/ui/components/weathermap/HelpPanel.qml:168
+#: contents/ui/components/weathermap/DateBox.qml:152
+#: contents/ui/components/weathermap/HelpPanel.qml:174
 msgid "Back to now"
 msgstr ""
 
@@ -855,17 +860,17 @@ msgstr ""
 msgid "Birch"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:922
+#: contents/ui/components/WeatherMapView.qml:935
 msgctxt "color"
 msgid "Black"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:922
+#: contents/ui/components/WeatherMapView.qml:935
 msgctxt "color"
 msgid "Blue"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:651
+#: contents/ui/components/WeatherMapView.qml:657
 #: contents/ui/config/tabs/ConfigRadarTab.qml:86
 msgid "Blue-red"
 msgstr ""
@@ -1129,8 +1134,8 @@ msgstr ""
 msgid "Clearing…"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:148
-#: contents/ui/components/weathermap/HelpPanel.qml:151
+#: contents/ui/components/weathermap/HelpPanel.qml:154
+#: contents/ui/components/weathermap/HelpPanel.qml:157
 msgid "Click"
 msgstr ""
 
@@ -1142,8 +1147,8 @@ msgstr ""
 msgid "Click a day to show its hourly forecast. Double-click the graph to zoom in"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:136
-#: contents/ui/components/weathermap/HelpPanel.qml:141
+#: contents/ui/components/weathermap/HelpPanel.qml:142
+#: contents/ui/components/weathermap/HelpPanel.qml:147
 msgid "Click on the icon"
 msgstr ""
 
@@ -1175,7 +1180,7 @@ msgstr ""
 msgid "Clouds"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1291
+#: contents/ui/components/WeatherMapView.qml:1304
 msgctxt "@label cloud cover at the map pointer"
 msgid "Clouds: %1"
 msgstr ""
@@ -1204,8 +1209,8 @@ msgstr ""
 msgid "Collapse all cards"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:105
-#: contents/ui/components/weathermap/LayerPanel.qml:1011
+#: contents/ui/components/weathermap/HelpPanel.qml:111
+#: contents/ui/components/weathermap/LayerPanel.qml:1034
 msgid "Color"
 msgstr ""
 
@@ -1307,7 +1312,7 @@ msgstr ""
 msgid "Confirm your location"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1268
+#: contents/ui/components/WeatherMapView.qml:1281
 msgid "Connection failed"
 msgstr ""
 
@@ -1352,7 +1357,7 @@ msgstr ""
 msgid "Croatian"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:178
+#: contents/ui/components/weathermap/HelpPanel.qml:184
 msgid "Ctrl + / Ctrl −"
 msgstr ""
 
@@ -1360,7 +1365,7 @@ msgstr ""
 msgid "Ctrl + double click"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:183
+#: contents/ui/components/weathermap/HelpPanel.qml:189
 msgid "Ctrl held over the map"
 msgstr ""
 
@@ -1408,12 +1413,8 @@ msgstr ""
 msgid "Custom…"
 msgstr ""
 
-#: contents/ui/components/MapBackgroundChoices.qml:51
+#: contents/ui/components/MapBackgroundChoices.qml:48
 msgid "CyclOSM (cycling)"
-msgstr ""
-
-#: contents/ui/components/MapBackgroundChoices.qml:52
-msgid "CyclOSM (vector)"
 msgstr ""
 
 #: contents/ui/config/tabs/ConfigWidgetTab.qml:2117
@@ -1452,7 +1453,7 @@ msgstr ""
 msgid "Data is available from %1 until yesterday."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:165
+#: contents/ui/components/weathermap/HelpPanel.qml:171
 msgid "Date"
 msgstr ""
 
@@ -1496,7 +1497,7 @@ msgstr ""
 msgid "Day"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1270
+#: contents/ui/components/WeatherMapView.qml:1283
 msgid "Day and night"
 msgstr ""
 
@@ -1504,7 +1505,7 @@ msgstr ""
 msgid "Daylight over"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:169
+#: contents/ui/components/weathermap/HelpPanel.qml:175
 msgid "Days"
 msgstr ""
 
@@ -1520,7 +1521,7 @@ msgstr ""
 msgid "Deep"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:648
+#: contents/ui/components/WeatherMapView.qml:654
 #: contents/ui/config/tabs/ConfigPanelTab.qml:650
 #: contents/ui/config/tabs/ConfigPanelTab.qml:773
 #: contents/ui/config/tabs/ConfigRadarTab.qml:521
@@ -1611,11 +1612,11 @@ msgstr ""
 msgid "Dew Point"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:111
+#: contents/ui/components/weathermap/HelpPanel.qml:117
 #: contents/ui/components/weathermap/LayerPanel.qml:536
-#: contents/ui/components/weathermap/LayerPanel.qml:1047
+#: contents/ui/components/weathermap/LayerPanel.qml:1070
 #: contents/ui/components/weathermap/LoadBox.qml:37
-#: contents/ui/components/WeatherMapView.qml:1297
+#: contents/ui/components/WeatherMapView.qml:1310
 msgid "Dew point"
 msgstr ""
 
@@ -1718,7 +1719,7 @@ msgstr ""
 msgid "Dry"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1290
+#: contents/ui/components/WeatherMapView.qml:1303
 msgctxt "@label no precipitation at that place"
 msgid "Dry"
 msgstr ""
@@ -1727,9 +1728,9 @@ msgstr ""
 msgid "Dual temperature"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:116
-#: contents/ui/components/WeatherMapView.qml:900
-#: contents/ui/components/WeatherMapView.qml:1298
+#: contents/ui/components/weathermap/HelpPanel.qml:122
+#: contents/ui/components/WeatherMapView.qml:913
+#: contents/ui/components/WeatherMapView.qml:1317
 msgid "Dust"
 msgstr ""
 
@@ -1737,7 +1738,7 @@ msgstr ""
 msgid "Dutch"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1277
+#: contents/ui/components/WeatherMapView.qml:1290
 #: contents/ui/HistoryView.qml:191
 msgid "E"
 msgstr ""
@@ -1837,7 +1838,7 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:159
+#: contents/ui/components/weathermap/HelpPanel.qml:165
 #: contents/ui/components/weathermap/TimeBar.qml:206
 msgctxt "@info keyboard key"
 msgid "End"
@@ -1907,7 +1908,7 @@ msgstr ""
 msgid "Error (code %1)"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:185
+#: contents/ui/components/weathermap/HelpPanel.qml:191
 msgid "Esc"
 msgstr ""
 
@@ -1920,8 +1921,8 @@ msgstr ""
 msgid "Evening - "
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:104
-#: contents/ui/components/weathermap/LayerPanel.qml:1005
+#: contents/ui/components/weathermap/HelpPanel.qml:110
+#: contents/ui/components/weathermap/LayerPanel.qml:1028
 msgid "Every (hPa)"
 msgstr ""
 
@@ -2054,7 +2055,7 @@ msgstr ""
 msgid "First day of week:"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:155
+#: contents/ui/components/weathermap/HelpPanel.qml:161
 #: contents/ui/components/weathermap/TimeBar.qml:135
 msgid "First picture"
 msgstr ""
@@ -2077,6 +2078,9 @@ msgstr ""
 msgid "Flood"
 msgstr ""
 
+#: contents/ui/components/weathermap/HelpPanel.qml:100
+#: contents/ui/components/weathermap/LayerPanel.qml:535
+#: contents/ui/components/weathermap/LoadBox.qml:36
 #: contents/ui/config/configAppearance.qml:712
 #: contents/ui/config/configNotifications.qml:88
 #: contents/ui/config/subpages/ConfigLocationSubPage.qml:58
@@ -2086,11 +2090,25 @@ msgstr ""
 msgid "Fog"
 msgstr ""
 
-#: contents/ui/components/weathermap/LayerPanel.qml:1226
+#: contents/ui/components/weathermap/LayerPanel.qml:988
+msgid "Fog (ICON-D2, ICON-EU)"
+msgstr ""
+
+#: contents/ui/components/WeatherMapView.qml:1311
+msgctxt "@label legend of the fog layer"
+msgid "Fog chance"
+msgstr ""
+
+#: contents/ui/components/WeatherMapView.qml:1312
+msgctxt "@label chance of fog at the map pointer, %1 a percentage"
+msgid "Fog chance: %1"
+msgstr ""
+
+#: contents/ui/components/weathermap/LayerPanel.qml:1249
 msgid "Fold the layer column"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:140
+#: contents/ui/components/weathermap/HelpPanel.qml:146
 msgid "Folded"
 msgstr ""
 
@@ -2111,7 +2129,7 @@ msgstr ""
 msgid "Footer:"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1260
+#: contents/ui/components/WeatherMapView.qml:1273
 #: contents/ui/config/tabs/ConfigWidgetTab.qml:732
 #: contents/ui/config/tabs/ConfigWidgetTab.qml:766
 #: contents/ui/config/tabs/ConfigWidgetTab.qml:1037
@@ -2160,8 +2178,8 @@ msgstr ""
 msgid "Freezing"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:898
-#: contents/ui/components/WeatherMapView.qml:1288
+#: contents/ui/components/WeatherMapView.qml:911
+#: contents/ui/components/WeatherMapView.qml:1301
 #: contents/ui/config/subpages/ConfigLocationSubPage.qml:62
 #: contents/ui/config/subpages/ConfigMapSubPage.qml:632
 #: contents/ui/main.qml:3383
@@ -2176,8 +2194,8 @@ msgstr ""
 msgid "Freezing drizzle (night)"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:898
-#: contents/ui/components/WeatherMapView.qml:1287
+#: contents/ui/components/WeatherMapView.qml:911
+#: contents/ui/components/WeatherMapView.qml:1300
 #: contents/ui/config/subpages/ConfigLocationSubPage.qml:66
 #: contents/ui/config/subpages/ConfigMapSubPage.qml:640
 #: contents/ui/main.qml:3393
@@ -2264,7 +2282,7 @@ msgstr ""
 msgid "Give the palette a name."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1269
+#: contents/ui/components/WeatherMapView.qml:1282
 msgid "Globe"
 msgstr ""
 
@@ -2305,16 +2323,20 @@ msgstr ""
 msgid "Greek"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:922
+#: contents/ui/components/WeatherMapView.qml:935
 msgctxt "color"
 msgid "Green"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:166
+#: contents/ui/components/weathermap/HelpPanel.qml:172
 msgid "Green dot"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:163
+#: contents/ui/components/weathermap/HelpPanel.qml:105
+msgid "Grey where the relief is under the top of the low cloud (stratus, valley fog, a sea of clouds), clear where it rises above it: the summits in the sun. The top comes from the humidity of AROME's levels (Météo-France, about 2.5 km), over its area only: France and around. Checked against radiosondes it is about 230 m off on average, so the edge is a 300 m wide fade; the model misses about half of the low clouds, and can be an hour early or late. Ctrl over the map: under or above the layer, and its top."
+msgstr ""
+
+#: contents/ui/components/weathermap/HelpPanel.qml:169
 msgid "Grey-blue band"
 msgstr ""
 
@@ -2322,7 +2344,7 @@ msgstr ""
 msgid "Gusts"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:107
+#: contents/ui/components/weathermap/HelpPanel.qml:113
 msgid "H and L at the centers, followed from one picture to the next."
 msgstr ""
 
@@ -2416,8 +2438,8 @@ msgid "High"
 msgstr ""
 
 #: contents/ui/components/weathermap/HelpPanel.qml:98
-#: contents/ui/components/WeatherMapView.qml:899
-#: contents/ui/components/WeatherMapView.qml:1293
+#: contents/ui/components/WeatherMapView.qml:912
+#: contents/ui/components/WeatherMapView.qml:1306
 msgctxt "@item cloud level"
 msgid "High"
 msgstr ""
@@ -2450,8 +2472,8 @@ msgstr ""
 msgid "High temperature"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:107
-#: contents/ui/components/weathermap/LayerPanel.qml:1032
+#: contents/ui/components/weathermap/HelpPanel.qml:113
+#: contents/ui/components/weathermap/LayerPanel.qml:1055
 msgid "Highs and lows"
 msgstr ""
 
@@ -2474,13 +2496,13 @@ msgstr ""
 msgid "History:"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:155
+#: contents/ui/components/weathermap/HelpPanel.qml:161
 #: contents/ui/components/weathermap/TimeBar.qml:135
 msgctxt "@info keyboard key"
 msgid "Home"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:175
+#: contents/ui/components/weathermap/HelpPanel.qml:181
 msgid "Home / End"
 msgstr ""
 
@@ -2512,11 +2534,11 @@ msgstr ""
 msgid "How dark the deep night is on the radar map when day and night are shown (button on the map)."
 msgstr ""
 
-#: contents/ui/components/weathermap/LayerPanel.qml:1129
+#: contents/ui/components/weathermap/LayerPanel.qml:1152
 msgid "How far ahead"
 msgstr ""
 
-#: contents/ui/components/weathermap/LayerPanel.qml:1114
+#: contents/ui/components/weathermap/LayerPanel.qml:1137
 msgid "How far back"
 msgstr ""
 
@@ -2528,20 +2550,16 @@ msgstr ""
 msgid "How to read the weather maps"
 msgstr ""
 
-#: contents/ui/components/MapBackgroundChoices.qml:48
+#: contents/ui/components/MapBackgroundChoices.qml:46
 msgid "Humanitarian (HOT)"
-msgstr ""
-
-#: contents/ui/components/MapBackgroundChoices.qml:49
-msgid "Humanitarian (HOT, vector)"
 msgstr ""
 
 #: contents/ui/DetailsView.qml:570
 msgid "Humid"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:109
-#: contents/ui/components/WeatherMapView.qml:1296
+#: contents/ui/components/weathermap/HelpPanel.qml:115
+#: contents/ui/components/WeatherMapView.qml:1309
 #: contents/ui/config/configAppearance.qml:1872
 #: contents/ui/config/configAppearance.qml:1974
 #: contents/ui/config/configAppearance.qml:2118 contents/ui/DetailsView.qml:822
@@ -2566,8 +2584,8 @@ msgstr ""
 msgid "IP geolocation"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:898
-#: contents/ui/components/WeatherMapView.qml:1289
+#: contents/ui/components/WeatherMapView.qml:911
+#: contents/ui/components/WeatherMapView.qml:1302
 msgid "Ice pellets"
 msgstr ""
 
@@ -2700,11 +2718,11 @@ msgstr ""
 msgid "Irish"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:102
+#: contents/ui/components/weathermap/HelpPanel.qml:108
 #: contents/ui/components/weathermap/LayerPanel.qml:536
-#: contents/ui/components/weathermap/LayerPanel.qml:996
+#: contents/ui/components/weathermap/LayerPanel.qml:1019
 #: contents/ui/components/weathermap/LoadBox.qml:37
-#: contents/ui/components/WeatherMapView.qml:1271
+#: contents/ui/components/WeatherMapView.qml:1284
 msgid "Isobars"
 msgstr ""
 
@@ -2780,7 +2798,7 @@ msgstr ""
 msgid "Keep widget open"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:171
+#: contents/ui/components/weathermap/HelpPanel.qml:177
 msgid "Keys"
 msgstr ""
 
@@ -2813,7 +2831,7 @@ msgstr ""
 msgid "Large"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:920
+#: contents/ui/components/WeatherMapView.qml:933
 msgctxt "text size"
 msgid "Large"
 msgstr ""
@@ -2838,7 +2856,7 @@ msgstr ""
 msgid "Last month"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:159
+#: contents/ui/components/weathermap/HelpPanel.qml:165
 #: contents/ui/components/weathermap/TimeBar.qml:206
 msgid "Last picture"
 msgstr ""
@@ -2958,8 +2976,8 @@ msgstr ""
 msgid "Lightning"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:103
-#: contents/ui/components/weathermap/LayerPanel.qml:999
+#: contents/ui/components/weathermap/HelpPanel.qml:109
+#: contents/ui/components/weathermap/LayerPanel.qml:1022
 msgid "Lines"
 msgstr ""
 
@@ -2983,11 +3001,11 @@ msgstr ""
 msgid "Loading forecast…"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1263
+#: contents/ui/components/WeatherMapView.qml:1276
 msgid "Loading frames"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1262
+#: contents/ui/components/WeatherMapView.qml:1275
 msgid "Loading frame…"
 msgstr ""
 
@@ -3007,7 +3025,7 @@ msgstr ""
 msgid "Loading radar…"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1261
+#: contents/ui/components/WeatherMapView.qml:1274
 msgid "Loading…"
 msgstr ""
 
@@ -3103,7 +3121,7 @@ msgstr ""
 msgid "Looking up location…"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:160
+#: contents/ui/components/weathermap/HelpPanel.qml:166
 msgid "Loop (L)"
 msgstr ""
 
@@ -3123,8 +3141,8 @@ msgid "Low"
 msgstr ""
 
 #: contents/ui/components/weathermap/HelpPanel.qml:96
-#: contents/ui/components/WeatherMapView.qml:899
-#: contents/ui/components/WeatherMapView.qml:1295
+#: contents/ui/components/WeatherMapView.qml:912
+#: contents/ui/components/WeatherMapView.qml:1308
 msgctxt "@item cloud level"
 msgid "Low"
 msgstr ""
@@ -3143,6 +3161,29 @@ msgstr ""
 
 #: contents/ui/js/airQuality.js:121
 msgid "Low Risk"
+msgstr ""
+
+#: contents/ui/components/weathermap/LayerPanel.qml:535
+#: contents/ui/components/weathermap/LoadBox.qml:36
+msgid "Low cloud"
+msgstr ""
+
+#: contents/ui/components/weathermap/HelpPanel.qml:103
+msgid "Low cloud top"
+msgstr ""
+
+#: contents/ui/components/weathermap/LayerPanel.qml:1004
+msgid "Low cloud top (AROME)"
+msgstr ""
+
+#: contents/ui/components/WeatherMapView.qml:1313
+msgctxt "@label low cloud at the map pointer, %1 its top"
+msgid "Low cloud, top about %1"
+msgstr ""
+
+#: contents/ui/components/WeatherMapView.qml:1316
+msgctxt "@label low cloud at the map pointer"
+msgid "Low cloud: thick, no top under 3000 m"
 msgstr ""
 
 #: contents/ui/config/configNotifications.qml:96 contents/ui/main.qml:2085
@@ -3172,7 +3213,7 @@ msgstr ""
 msgid "Macedonian"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:162
+#: contents/ui/components/weathermap/HelpPanel.qml:168
 msgid "Magenta band"
 msgstr ""
 
@@ -3239,7 +3280,7 @@ msgstr ""
 msgid "Marine and weather data provider. API key required below."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:164
+#: contents/ui/components/weathermap/HelpPanel.qml:170
 msgid "Marks under the line"
 msgstr ""
 
@@ -3257,7 +3298,7 @@ msgstr ""
 msgid "Mean temperature"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:920
+#: contents/ui/components/WeatherMapView.qml:933
 msgctxt "text size"
 msgid "Medium"
 msgstr ""
@@ -3285,8 +3326,8 @@ msgid "Metric (°C, km/h, hPa, mm)"
 msgstr ""
 
 #: contents/ui/components/weathermap/HelpPanel.qml:97
-#: contents/ui/components/WeatherMapView.qml:899
-#: contents/ui/components/WeatherMapView.qml:1294
+#: contents/ui/components/WeatherMapView.qml:912
+#: contents/ui/components/WeatherMapView.qml:1307
 msgctxt "@item cloud level"
 msgid "Mid"
 msgstr ""
@@ -3325,6 +3366,10 @@ msgstr ""
 
 #: contents/ui/config/tabs/ConfigWidgetTab.qml:815
 msgid "Mode:"
+msgstr ""
+
+#: contents/ui/components/weathermap/LayerPanel.qml:993
+msgid "Model boundaries"
 msgstr ""
 
 #: contents/ui/components/RadarWebEngineView.qml:189
@@ -3484,8 +3529,8 @@ msgstr ""
 msgid "Most allergy sufferers will experience discomfort."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:144
-#: contents/ui/components/weathermap/HelpPanel.qml:149
+#: contents/ui/components/weathermap/HelpPanel.qml:150
+#: contents/ui/components/weathermap/HelpPanel.qml:155
 msgid "Mouse wheel"
 msgstr ""
 
@@ -3498,12 +3543,12 @@ msgstr ""
 msgid "Multiple lines (tall panel)"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:651
+#: contents/ui/components/WeatherMapView.qml:657
 #: contents/ui/config/tabs/ConfigRadarTab.qml:86
 msgid "Muted"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1275
+#: contents/ui/components/WeatherMapView.qml:1288
 #: contents/ui/HistoryView.qml:191
 msgid "N"
 msgstr ""
@@ -3516,7 +3561,7 @@ msgstr ""
 msgid "N/A"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1276
+#: contents/ui/components/WeatherMapView.qml:1289
 #: contents/ui/HistoryView.qml:191
 msgid "NE"
 msgstr ""
@@ -3531,7 +3576,7 @@ msgstr ""
 msgid "NO₂"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1282
+#: contents/ui/components/WeatherMapView.qml:1295
 #: contents/ui/HistoryView.qml:191
 msgid "NW"
 msgstr ""
@@ -3613,7 +3658,7 @@ msgstr ""
 msgid "No active alerts"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1264
+#: contents/ui/components/WeatherMapView.qml:1277
 msgid "No data"
 msgstr ""
 
@@ -3650,11 +3695,11 @@ msgstr ""
 msgid "No location set"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1265
+#: contents/ui/components/WeatherMapView.qml:1278
 msgid "No radar data"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1266
+#: contents/ui/components/WeatherMapView.qml:1279
 msgid "No satellite data"
 msgstr ""
 
@@ -3692,7 +3737,7 @@ msgstr ""
 msgid "Normal"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:918
+#: contents/ui/components/WeatherMapView.qml:931
 msgctxt "isobar lines"
 msgid "Normal"
 msgstr ""
@@ -3805,11 +3850,11 @@ msgstr ""
 msgid "One compact graph; point at an hour to see all the other details"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:158
+#: contents/ui/components/weathermap/HelpPanel.qml:164
 msgid "One step ahead (→)"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:156
+#: contents/ui/components/weathermap/HelpPanel.qml:162
 msgid "One step back (←)"
 msgstr ""
 
@@ -3826,7 +3871,7 @@ msgstr ""
 msgid "Opacity: %1 % (Shift + wheel)"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:135
+#: contents/ui/components/weathermap/HelpPanel.qml:141
 msgid "Open"
 msgstr ""
 
@@ -3839,7 +3884,7 @@ msgstr ""
 msgid "Open radar in browser"
 msgstr ""
 
-#: contents/ui/components/weathermap/LayerPanel.qml:1226
+#: contents/ui/components/weathermap/LayerPanel.qml:1249
 msgid "Open the layer column"
 msgstr ""
 
@@ -3851,56 +3896,40 @@ msgstr ""
 msgid "Open-Meteo is rate limiting requests. Please try again in a little while."
 msgstr ""
 
-#: contents/ui/components/MapBackgroundChoices.qml:62
+#: contents/ui/components/MapBackgroundChoices.qml:55
 msgid "OpenFreeMap Dark"
 msgstr ""
 
-#: contents/ui/components/MapBackgroundChoices.qml:61
+#: contents/ui/components/MapBackgroundChoices.qml:54
 msgid "OpenFreeMap Fiord (dark)"
 msgstr ""
 
-#: contents/ui/components/MapBackgroundChoices.qml:59
+#: contents/ui/components/MapBackgroundChoices.qml:52
 msgid "OpenFreeMap Liberty (light)"
 msgstr ""
 
-#: contents/ui/components/MapBackgroundChoices.qml:60
+#: contents/ui/components/MapBackgroundChoices.qml:53
 msgid "OpenFreeMap Liberty with relief"
 msgstr ""
 
-#: contents/ui/components/MapBackgroundChoices.qml:58
+#: contents/ui/components/MapBackgroundChoices.qml:51
 msgid "OpenFreeMap Positron (light)"
 msgstr ""
 
-#: contents/ui/components/MapBackgroundChoices.qml:45
+#: contents/ui/components/MapBackgroundChoices.qml:44
 msgid "OpenStreetMap (dark)"
-msgstr ""
-
-#: contents/ui/components/MapBackgroundChoices.qml:46
-msgid "OpenStreetMap (dark, vector)"
 msgstr ""
 
 #: contents/ui/components/MapBackgroundChoices.qml:43
 msgid "OpenStreetMap (standard)"
 msgstr ""
 
-#: contents/ui/components/MapBackgroundChoices.qml:44
-msgid "OpenStreetMap (standard, raster)"
-msgstr ""
-
-#: contents/ui/components/MapBackgroundChoices.qml:47
+#: contents/ui/components/MapBackgroundChoices.qml:45
 msgid "OpenStreetMap Eclipse (dark)"
 msgstr ""
 
-#: contents/ui/components/MapBackgroundChoices.qml:53
-msgid "OpenStreetMap cycling"
-msgstr ""
-
-#: contents/ui/components/MapBackgroundChoices.qml:54
+#: contents/ui/components/MapBackgroundChoices.qml:49
 msgid "OpenTopoMap (topographic)"
-msgstr ""
-
-#: contents/ui/components/MapBackgroundChoices.qml:55
-msgid "OpenTopoMap (vector)"
 msgstr ""
 
 #: contents/ui/config/configGeneral.qml:632
@@ -3937,7 +3966,7 @@ msgstr ""
 msgid "Orange"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:167
+#: contents/ui/components/weathermap/HelpPanel.qml:173
 msgid "Orange dot"
 msgstr ""
 
@@ -3945,7 +3974,7 @@ msgstr ""
 msgid "Orange warning"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:134
+#: contents/ui/components/weathermap/HelpPanel.qml:140
 #: contents/ui/components/weathermap/LayerPanel.qml:513
 #: contents/ui/components/weathermap/LayerPanel.qml:527
 msgid "Order of the layers"
@@ -3974,7 +4003,7 @@ msgstr ""
 msgid "PM2.5"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:174
+#: contents/ui/components/weathermap/HelpPanel.qml:180
 msgid "Page Up / Page Down (or Ctrl + arrow)"
 msgstr ""
 
@@ -4081,7 +4110,7 @@ msgstr ""
 msgid "Pick an exact spot on the map for a more local forecast, such as your neighborhood block or a specific landmark."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1914
+#: contents/ui/components/WeatherMapView.qml:1933
 msgid "Pictures loaded / pictures in the range<br>Pictures per second at most, set in the settings of the column"
 msgstr ""
 
@@ -4109,7 +4138,7 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:157
+#: contents/ui/components/weathermap/HelpPanel.qml:163
 msgid "Play or pause"
 msgstr ""
 
@@ -4144,7 +4173,7 @@ msgstr ""
 msgid "Pollen:"
 msgstr ""
 
-#: contents/ui/components/weathermap/LayerPanel.qml:1059
+#: contents/ui/components/weathermap/LayerPanel.qml:1082
 msgid "Pollutant"
 msgstr ""
 
@@ -4228,7 +4257,7 @@ msgid "Prepare widget in advance:"
 msgstr ""
 
 #: contents/ui/components/RadarWebEngineView.qml:160
-#: contents/ui/components/weathermap/HelpPanel.qml:100
+#: contents/ui/components/weathermap/HelpPanel.qml:106
 #: contents/ui/components/weathermap/LayerPanel.qml:536
 #: contents/ui/components/weathermap/LoadBox.qml:37
 #: contents/ui/config/configAppearance.qml:1879
@@ -4361,7 +4390,7 @@ msgstr ""
 #: contents/ui/components/weathermap/LayerPanel.qml:837
 #: contents/ui/components/weathermap/LoadBox.qml:35
 #: contents/ui/components/weathermap/TimeLine.qml:185
-#: contents/ui/components/WeatherMapView.qml:1027
+#: contents/ui/components/WeatherMapView.qml:1040
 #: contents/ui/config/configGeneral.qml:689
 #: contents/ui/config/tabs/ConfigWidgetTab.qml:735
 #: contents/ui/config/tabs/ConfigWidgetTab.qml:1041
@@ -4395,8 +4424,8 @@ msgid "Ragweed"
 msgstr ""
 
 #: contents/ui/components/RadarWebEngineView.qml:156
-#: contents/ui/components/WeatherMapView.qml:898
-#: contents/ui/components/WeatherMapView.qml:1283
+#: contents/ui/components/WeatherMapView.qml:911
+#: contents/ui/components/WeatherMapView.qml:1296
 #: contents/ui/config/configNotifications.qml:112
 #: contents/ui/config/subpages/ConfigLocationSubPage.qml:64
 #: contents/ui/HistoryView.qml:331 contents/ui/main.qml:2101
@@ -4416,8 +4445,8 @@ msgstr ""
 msgid "Rain Viewer"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:898
-#: contents/ui/components/WeatherMapView.qml:1286
+#: contents/ui/components/WeatherMapView.qml:911
+#: contents/ui/components/WeatherMapView.qml:1299
 msgid "Rain and snow"
 msgstr ""
 
@@ -4468,7 +4497,7 @@ msgstr ""
 msgid "Red"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:922
+#: contents/ui/components/WeatherMapView.qml:935
 msgctxt "color"
 msgid "Red"
 msgstr ""
@@ -4511,7 +4540,7 @@ msgid "Regional models"
 msgstr ""
 
 #: contents/ui/components/weathermap/LayerPanel.qml:536
-#: contents/ui/components/weathermap/LayerPanel.qml:1040
+#: contents/ui/components/weathermap/LayerPanel.qml:1063
 #: contents/ui/components/weathermap/LoadBox.qml:37
 msgid "Relative humidity"
 msgstr ""
@@ -4521,7 +4550,7 @@ msgstr ""
 msgid "Relative humidity %"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:110
+#: contents/ui/components/weathermap/HelpPanel.qml:116
 msgid "Relative humidity at 2 m: how close the air is to being saturated. Brown: dry (under 30 %, fire risk). Sand and green: usual. Blue: near 100 % (fog, low clouds, rain). It goes up at night and down in the afternoon even when the air keeps the same water. For the water itself, see the dew point."
 msgstr ""
 
@@ -4587,8 +4616,8 @@ msgstr ""
 msgid "Restore"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:139
-#: contents/ui/components/weathermap/HelpPanel.qml:142
+#: contents/ui/components/weathermap/HelpPanel.qml:145
+#: contents/ui/components/weathermap/HelpPanel.qml:148
 msgid "Right click on the icon"
 msgstr ""
 
@@ -4628,12 +4657,12 @@ msgstr ""
 msgid "Routine tests (for example \"Required Weekly Test\") will show a notification, but never play an alert sound."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1279
+#: contents/ui/components/WeatherMapView.qml:1292
 #: contents/ui/HistoryView.qml:191
 msgid "S"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1278
+#: contents/ui/components/WeatherMapView.qml:1291
 #: contents/ui/HistoryView.qml:191
 msgid "SE"
 msgstr ""
@@ -4647,18 +4676,18 @@ msgstr ""
 msgid "SO₂"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1280
+#: contents/ui/components/WeatherMapView.qml:1293
 #: contents/ui/HistoryView.qml:191
 msgid "SW"
 msgstr ""
 
-#: contents/ui/components/MapBackgroundChoices.qml:57
+#: contents/ui/components/MapBackgroundChoices.qml:50
 #: contents/ui/components/weathermap/HelpPanel.qml:76
 #: contents/ui/components/weathermap/LayerPanel.qml:534
 #: contents/ui/components/weathermap/LayerPanel.qml:868
 #: contents/ui/components/weathermap/LoadBox.qml:35
 #: contents/ui/components/weathermap/TimeLine.qml:184
-#: contents/ui/components/WeatherMapView.qml:1027
+#: contents/ui/components/WeatherMapView.qml:1040
 msgid "Satellite"
 msgstr ""
 
@@ -4686,7 +4715,7 @@ msgstr ""
 msgid "Scroll interval (sec):"
 msgstr ""
 
-#: contents/ui/components/weathermap/LayerPanel.qml:988
+#: contents/ui/components/weathermap/LayerPanel.qml:1011
 msgid "Sea level pressure"
 msgstr ""
 
@@ -4810,7 +4839,7 @@ msgstr ""
 msgid "Shadow intensity:"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:143
+#: contents/ui/components/weathermap/HelpPanel.qml:149
 msgid "Shift + mouse wheel on the icon"
 msgstr ""
 
@@ -4967,7 +4996,7 @@ msgstr ""
 msgid "Single line (all items at once)"
 msgstr ""
 
-#: contents/ui/components/weathermap/LayerPanel.qml:1023
+#: contents/ui/components/weathermap/LayerPanel.qml:1046
 msgid "Size"
 msgstr ""
 
@@ -4981,7 +5010,7 @@ msgstr ""
 msgid "Skipped - API key not configured"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:137
+#: contents/ui/components/weathermap/HelpPanel.qml:143
 msgid "Slider"
 msgstr ""
 
@@ -5009,7 +5038,7 @@ msgstr ""
 msgid "Slovenian"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:920
+#: contents/ui/components/WeatherMapView.qml:933
 msgctxt "text size"
 msgid "Small"
 msgstr ""
@@ -5018,7 +5047,7 @@ msgstr ""
 msgid "Small circle  ⚬"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:657
+#: contents/ui/components/WeatherMapView.qml:663
 #: contents/ui/config/tabs/ConfigRadarTab.qml:668
 msgid "Smooth"
 msgstr ""
@@ -5034,8 +5063,8 @@ msgstr ""
 
 #: contents/ui/components/weathermap/HelpPanel.qml:67
 #: contents/ui/components/weathermap/RadarMenu.qml:193
-#: contents/ui/components/WeatherMapView.qml:898
-#: contents/ui/components/WeatherMapView.qml:1284
+#: contents/ui/components/WeatherMapView.qml:911
+#: contents/ui/components/WeatherMapView.qml:1297
 #: contents/ui/config/configNotifications.qml:731
 #: contents/ui/config/subpages/ConfigLocationSubPage.qml:68
 #: contents/ui/main.qml:3397
@@ -5111,8 +5140,8 @@ msgstr ""
 msgid "Sounds:"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:157
-#: contents/ui/components/weathermap/HelpPanel.qml:172
+#: contents/ui/components/weathermap/HelpPanel.qml:163
+#: contents/ui/components/weathermap/HelpPanel.qml:178
 msgid "Space"
 msgstr ""
 
@@ -5135,11 +5164,11 @@ msgstr ""
 msgid "Spanish"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:150
+#: contents/ui/components/weathermap/HelpPanel.qml:156
 msgid "Speed"
 msgstr ""
 
-#: contents/ui/components/weathermap/LayerPanel.qml:1186
+#: contents/ui/components/weathermap/LayerPanel.qml:1209
 msgid "Speed x%1"
 msgstr ""
 
@@ -5490,7 +5519,7 @@ msgstr ""
 msgid "Text will follow the system font and expand to fill the available space."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:119
+#: contents/ui/components/weathermap/HelpPanel.qml:125
 msgid "The CAMS forecast. The colors follow the European Air Quality Index: cyan good, green fair, yellow moderate, red poor, dark red very poor, purple extremely poor. The scale is logarithmic: each band covers a wider range than the one before."
 msgstr ""
 
@@ -5527,7 +5556,7 @@ msgstr ""
 msgid "The chart needs the Qt Graphs or the KDE Quick Charts QML module."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:145
+#: contents/ui/components/weathermap/HelpPanel.qml:151
 msgid "The colored layers share the map, one at a time: temperature, pressure, humidity, dew point, air quality. The column lists the layers as they are stacked on the map, the top one first; the order is set with the button left of the settings. The wind always goes over the others."
 msgstr ""
 
@@ -5539,7 +5568,7 @@ msgstr ""
 msgid "The geomagnetic (Kp/G) forecast is only available up to 3 days ahead"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1944
+#: contents/ui/components/WeatherMapView.qml:1963
 msgid "The global model, then the finer regional<br>ones drawn over it in this view"
 msgstr ""
 
@@ -5547,15 +5576,15 @@ msgstr ""
 msgid "The infrared picture of the clouds, from LibreWXR: the colder the top, the higher and whiter the cloud."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:108
+#: contents/ui/components/weathermap/HelpPanel.qml:114
 msgid "The isobars join the points of equal pressure. The wind blows almost along them, counterclockwise around a low in the northern hemisphere. The closer they are, the stronger the wind."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:132
+#: contents/ui/components/weathermap/HelpPanel.qml:138
 msgid "The layer column"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:161
+#: contents/ui/components/weathermap/HelpPanel.qml:167
 msgid "The line"
 msgstr ""
 
@@ -5571,7 +5600,7 @@ msgstr ""
 msgid "The map needs QtWebEngine, which is not installed. You can still search for a location above."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1885
+#: contents/ui/components/WeatherMapView.qml:1904
 msgid "The map page needs WebGL, which this graphics setup does not offer."
 msgstr ""
 
@@ -5579,23 +5608,23 @@ msgstr ""
 msgid "The map picker requires the QtLocation and QtPositioning packages, which are not installed on this system."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:186
+#: contents/ui/components/weathermap/HelpPanel.qml:192
 msgid "The same keys in every language. They work while the Weather Map tab is shown."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:112
+#: contents/ui/components/weathermap/HelpPanel.qml:118
 msgid "The temperature at which dew forms. It tells how much water the air really holds. Under 10 °C the air feels dry, at 13 to 16 °C you notice it, from 18 °C it is muggy, from 21 °C oppressive, from 24 °C tropical. When the night cools down to the dew point, dew or fog forms."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:133
+#: contents/ui/components/weathermap/HelpPanel.qml:139
 msgid "The thin button on its left edge opens or folds it. The map stays where it is when the column opens over it."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:147
+#: contents/ui/components/weathermap/HelpPanel.qml:153
 msgid "The two clocks: how far back and how far ahead"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1884
+#: contents/ui/components/WeatherMapView.qml:1903
 msgid "The weather maps cannot play here"
 msgstr ""
 
@@ -5615,7 +5644,7 @@ msgstr ""
 msgid "The workaround script wasn't found on disk. Try toggling the option off and on again."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:922
+#: contents/ui/components/WeatherMapView.qml:935
 msgctxt "color"
 msgid "Theme"
 msgstr ""
@@ -5633,12 +5662,12 @@ msgstr ""
 msgid "These settings only apply when the widget is placed in a panel or the system tray - they have no effect on the desktop."
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:918
+#: contents/ui/components/WeatherMapView.qml:931
 msgctxt "isobar lines"
 msgid "Thick"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:918
+#: contents/ui/components/WeatherMapView.qml:931
 msgctxt "isobar lines"
 msgid "Thin"
 msgstr ""
@@ -5700,8 +5729,8 @@ msgstr ""
 msgid "Tiles"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:146
-#: contents/ui/components/weathermap/LayerPanel.qml:1087
+#: contents/ui/components/weathermap/HelpPanel.qml:152
+#: contents/ui/components/weathermap/LayerPanel.qml:1110
 msgid "Time"
 msgstr ""
 
@@ -5709,7 +5738,7 @@ msgstr ""
 msgid "Time format:"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:154
+#: contents/ui/components/weathermap/HelpPanel.qml:160
 msgid "Time line"
 msgstr ""
 
@@ -5824,7 +5853,7 @@ msgstr ""
 msgid "Top Right"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1292
+#: contents/ui/components/WeatherMapView.qml:1305
 msgctxt "@label total cloud cover"
 msgid "Total"
 msgstr ""
@@ -5873,8 +5902,8 @@ msgstr ""
 msgid "USG"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:118
-#: contents/ui/components/WeatherMapView.qml:900
+#: contents/ui/components/weathermap/HelpPanel.qml:124
+#: contents/ui/components/WeatherMapView.qml:913
 msgid "UV"
 msgstr ""
 
@@ -5911,6 +5940,11 @@ msgstr ""
 #: contents/ui/config/configLocation.qml:990
 #: contents/ui/config/configLocation.qml:1069
 msgid "Unable to detect location. All methods failed."
+msgstr ""
+
+#: contents/ui/components/WeatherMapView.qml:1314
+msgctxt "@label the map pointer is under the low cloud, %1 its top"
+msgid "Under the low cloud (top about %1)"
 msgstr ""
 
 #: contents/ui/js/airQuality.js:106
@@ -6052,8 +6086,8 @@ msgstr ""
 msgid "Values are rounded to whole numbers"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:106
-#: contents/ui/components/weathermap/LayerPanel.qml:1018
+#: contents/ui/components/weathermap/HelpPanel.qml:112
+#: contents/ui/components/weathermap/LayerPanel.qml:1041
 msgid "Values on the lines"
 msgstr ""
 
@@ -6061,12 +6095,8 @@ msgstr ""
 msgid "Values show decimal places"
 msgstr ""
 
-#: contents/ui/components/MapBackgroundChoices.qml:50
+#: contents/ui/components/MapBackgroundChoices.qml:47
 msgid "VersaTiles Muted"
-msgstr ""
-
-#: contents/ui/components/MapBackgroundChoices.qml:56
-msgid "VersaTiles Natural with relief"
 msgstr ""
 
 #: contents/ui/config/tabs/ConfigPanelTab.qml:214
@@ -6139,12 +6169,12 @@ msgstr ""
 msgid "Visual Crossing API Key:"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:651
+#: contents/ui/components/WeatherMapView.qml:657
 #: contents/ui/config/tabs/ConfigRadarTab.qml:86
 msgid "Vivid"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1281
+#: contents/ui/components/WeatherMapView.qml:1294
 #: contents/ui/HistoryView.qml:191
 msgid "W"
 msgstr ""
@@ -6193,7 +6223,7 @@ msgstr ""
 msgid "Weather Alerts Provider"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:1596
+#: contents/ui/components/WeatherMapView.qml:1615
 msgid "Weather Map"
 msgstr ""
 
@@ -6253,7 +6283,7 @@ msgstr ""
 msgid "Weather icon theme:"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:295
+#: contents/ui/components/weathermap/HelpPanel.qml:301
 msgid "Weather maps"
 msgstr ""
 
@@ -6301,8 +6331,8 @@ msgstr ""
 msgid "Welsh"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:898
-#: contents/ui/components/WeatherMapView.qml:1285
+#: contents/ui/components/WeatherMapView.qml:911
+#: contents/ui/components/WeatherMapView.qml:1298
 msgid "Wet snow"
 msgstr ""
 
@@ -6318,11 +6348,15 @@ msgstr ""
 msgid "What the weather radars see falling, from LibreWXR. After now it is LibreWXR's nowcast, paler on the time line. In its range the time line slows down to its 10 minute steps."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:138
+#: contents/ui/components/weathermap/HelpPanel.qml:144
 msgid "Wheel"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:922
+#: contents/ui/components/weathermap/HelpPanel.qml:102
+msgid "Whether the ground is in the cloud, point by point of the relief: the humidity of the model at the height of each point, counted over ice when it freezes, with the air pushed up the slopes when it is not stable. The thicker the veil, the higher the chance of fog. ICON-D2 (DWD, about 2 km) over France but the Pyrenees, the Alps, Germany and around; ICON-EU (DWD, about 7 km) over the rest of Europe. Checked against 27 mountain stations: about 8 fog hours out of 10 seen with ICON-D2, a little less with ICON-EU. The models of other parts of the world did much worse, so the layer stops at Europe. Heavy snow also lowers the visibility, fog or not. The option 'Model boundaries' draws the edge of each model's area. Ctrl over the map: the chance of fog at that point."
+msgstr ""
+
+#: contents/ui/components/WeatherMapView.qml:935
 msgctxt "color"
 msgid "White"
 msgstr ""
@@ -6429,7 +6463,7 @@ msgstr ""
 msgid "Yellow"
 msgstr ""
 
-#: contents/ui/components/WeatherMapView.qml:922
+#: contents/ui/components/WeatherMapView.qml:935
 msgctxt "color"
 msgid "Yellow"
 msgstr ""
@@ -6460,7 +6494,7 @@ msgid "You selected <b>%1</b>. Apply it to every icon theme setting where it is 
 msgstr ""
 
 #: contents/ui/components/LocationMapPickerView.qml:55
-#: contents/ui/components/WeatherMapView.qml:1272
+#: contents/ui/components/WeatherMapView.qml:1285
 #: contents/ui/ForecastView.qml:1052 contents/ui/ForecastView.qml:1827
 #: contents/ui/HistoryView.qml:969
 msgid "Zoom in"
@@ -6472,14 +6506,14 @@ msgid "Zoom in (or double-click the graph, or hold Ctrl and scroll the mouse whe
 msgstr ""
 
 #: contents/ui/components/LocationMapPickerView.qml:55
-#: contents/ui/components/WeatherMapView.qml:1273
+#: contents/ui/components/WeatherMapView.qml:1286
 #: contents/ui/ForecastView.qml:1042 contents/ui/ForecastView.qml:1043
 #: contents/ui/ForecastView.qml:1817 contents/ui/ForecastView.qml:1818
 #: contents/ui/HistoryView.qml:959 contents/ui/HistoryView.qml:960
 msgid "Zoom out"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:161
+#: contents/ui/components/weathermap/HelpPanel.qml:167
 msgid "a click or a drag shows the picture under the pointer, and pauses."
 msgstr ""
 
@@ -6491,11 +6525,11 @@ msgstr ""
 msgid "a few clouds"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:166
+#: contents/ui/components/weathermap/HelpPanel.qml:172
 msgid "a picture straight from a forecast file."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:167
+#: contents/ui/components/weathermap/HelpPanel.qml:173
 msgid "a picture worked out between two files."
 msgstr ""
 
@@ -6503,7 +6537,7 @@ msgstr ""
 msgid "about 3000 m: the flow that carries the clouds and the rain, stronger and smoother. Only the global model is drawn: the regional models hold the 10 m wind only."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:114
+#: contents/ui/components/weathermap/HelpPanel.qml:120
 msgid "about 7 days back to 5 days ahead. Further on the CAMS forecast stops and the pictures stay empty."
 msgstr ""
 
@@ -6542,7 +6576,7 @@ msgstr ""
 msgid "average"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:176
+#: contents/ui/components/weathermap/HelpPanel.qml:182
 msgid "back to now."
 msgstr ""
 
@@ -6550,7 +6584,7 @@ msgstr ""
 msgid "clear skies"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:185
+#: contents/ui/components/weathermap/HelpPanel.qml:191
 msgid "closes this panel, then leaves full screen."
 msgstr ""
 
@@ -6594,7 +6628,7 @@ msgstr ""
 msgid "ft"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:184
+#: contents/ui/components/weathermap/HelpPanel.qml:190
 msgid "full screen on or off."
 msgstr ""
 
@@ -6615,7 +6649,7 @@ msgstr ""
 msgid "high"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:117
+#: contents/ui/components/weathermap/HelpPanel.qml:123
 msgid "how hazy the air is (smoke, dust)."
 msgstr ""
 
@@ -6644,15 +6678,15 @@ msgstr ""
 msgid "inHg"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:138
+#: contents/ui/components/weathermap/HelpPanel.qml:144
 msgid "its options and its color legend, which can be hidden."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:139
+#: contents/ui/components/weathermap/HelpPanel.qml:145
 msgid "its options too."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:142
+#: contents/ui/components/weathermap/HelpPanel.qml:148
 msgid "its options, at the left of the icon."
 msgstr ""
 
@@ -6681,7 +6715,7 @@ msgstr ""
 msgid "left"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:169
+#: contents/ui/components/weathermap/HelpPanel.qml:175
 msgid "lists the days of the range. The mouse wheel over the date goes to the next or previous day."
 msgstr ""
 
@@ -6755,7 +6789,7 @@ msgstr ""
 msgid "on the radar or the satellite: both at once."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:160
+#: contents/ui/components/weathermap/HelpPanel.qml:166
 msgid "on, the animation plays round again from the start; off, it stops on the last picture."
 msgstr ""
 
@@ -6767,15 +6801,15 @@ msgstr ""
 msgid "on, the finer models (about 2 km: AROME, ICON-D2, HRRR...) are drawn over the global one where they cover the map: a truer wind in the mountains and along the coasts. Off, only the global model (about 25 km) is read: about three times less to download there. No effect at 700 hPa."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:164
+#: contents/ui/components/weathermap/HelpPanel.qml:170
 msgid "one per picture, colored once loaded, red when it failed."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:173
+#: contents/ui/components/weathermap/HelpPanel.qml:179
 msgid "one step back or ahead, as the buttons of the time bar."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:148
+#: contents/ui/components/weathermap/HelpPanel.qml:154
 msgid "opens the list of choices. It also gives the range of the radar or of the satellite, which stays when another layer is switched on."
 msgstr ""
 
@@ -6783,7 +6817,7 @@ msgstr ""
 msgid "overcast skies"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:172
+#: contents/ui/components/weathermap/HelpPanel.qml:178
 msgid "play or pause."
 msgstr ""
 
@@ -6813,7 +6847,7 @@ msgstr ""
 msgid "rain, snow, wet snow, rain and snow, freezing rain, freezing drizzle, ice pellets."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:144
+#: contents/ui/components/weathermap/HelpPanel.qml:150
 msgid "scrolls the column."
 msgstr ""
 
@@ -6833,7 +6867,7 @@ msgstr ""
 msgid "showers and thunderstorms"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:233
+#: contents/ui/components/weathermap/HelpPanel.qml:239
 msgctxt "@info a layer of the map is shown now"
 msgid "shown"
 msgstr ""
@@ -6862,8 +6896,8 @@ msgstr ""
 msgid "strong"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:182
-msgid "switch radar, satellite, wind, isobars, precipitation, clouds, temperature, pressure, humidity, dew point, air quality on or off."
+#: contents/ui/components/weathermap/HelpPanel.qml:188
+msgid "switch radar, satellite, wind, isobars, precipitation, clouds, fog, low cloud, temperature, pressure, humidity, dew point, air quality on or off."
 msgstr ""
 
 #: contents/ui/components/weathermap/HelpPanel.qml:56
@@ -6878,47 +6912,55 @@ msgstr ""
 msgid "system location"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:116
+#: contents/ui/components/weathermap/HelpPanel.qml:101
+msgid "the 48 hours of ICON-D2 ahead (30 hours of ICON-EU around it), and the days kept before. Further on the pictures stay empty."
+msgstr ""
+
+#: contents/ui/components/weathermap/HelpPanel.qml:104
+msgid "the 51 hours of AROME ahead, and the days kept before. Further on the pictures stay empty."
+msgstr ""
+
+#: contents/ui/components/weathermap/HelpPanel.qml:122
 msgid "the Saharan dust."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:118
+#: contents/ui/components/weathermap/HelpPanel.qml:124
 msgid "the UV index of the day."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:134
+#: contents/ui/components/weathermap/HelpPanel.qml:140
 msgid "the button left of the settings: drag a layer by its handle to stack it, the first one on top; its switch takes it out of the column or puts it back."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:175
+#: contents/ui/components/weathermap/HelpPanel.qml:181
 msgid "the first or last picture."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:179
+#: contents/ui/components/weathermap/HelpPanel.qml:185
 msgid "the loop on or off."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:149
+#: contents/ui/components/weathermap/HelpPanel.qml:155
 msgid "the next or previous choice, shown in a bubble while it changes."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:152
+#: contents/ui/components/weathermap/HelpPanel.qml:158
 msgid "the next or previous speed, from the keyboard or the keypad."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:177
+#: contents/ui/components/weathermap/HelpPanel.qml:183
 msgid "the next or previous speed."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:151
+#: contents/ui/components/weathermap/HelpPanel.qml:157
 msgid "the next speed: x1, x2, x3, then x1 again."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:137
+#: contents/ui/components/weathermap/HelpPanel.qml:143
 msgid "the opacity of the layer, from 0 to 100 %."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:143
+#: contents/ui/components/weathermap/HelpPanel.qml:149
 msgid "the opacity, shown in a bubble while it changes and drawn as the bar under the icon."
 msgstr ""
 
@@ -6931,19 +6973,19 @@ msgstr ""
 msgid "the palettes of the widget settings, where they can be made and changed."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:115
+#: contents/ui/components/weathermap/HelpPanel.qml:121
 msgid "the pollutants."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:104
+#: contents/ui/components/weathermap/HelpPanel.qml:110
 msgid "the pressure between two lines: 2, 4 or 8 hPa. Zoomed in close, a line comes between two."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:106
+#: contents/ui/components/weathermap/HelpPanel.qml:112
 msgid "the pressure written on the lines, in three sizes."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:174
+#: contents/ui/components/weathermap/HelpPanel.qml:180
 msgid "the previous or next picture from a forecast file."
 msgstr ""
 
@@ -6951,11 +6993,11 @@ msgstr ""
 msgid "the radar alone, on its range. A click on the satellite then adds it. The same double click gives back the layers from before."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:162
+#: contents/ui/components/weathermap/HelpPanel.qml:168
 msgid "the range of the radar, paler for its nowcast."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:163
+#: contents/ui/components/weathermap/HelpPanel.qml:169
 msgid "the range of the satellite."
 msgstr ""
 
@@ -6963,7 +7005,7 @@ msgstr ""
 msgid "the recent strikes."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:158
+#: contents/ui/components/weathermap/HelpPanel.qml:164
 msgid "the same steps."
 msgstr ""
 
@@ -6975,7 +7017,7 @@ msgstr ""
 msgid "the storms tracked."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:105
+#: contents/ui/components/weathermap/HelpPanel.qml:111
 msgid "the theme's (white on a dark map, black on a light one) or a color of your choice."
 msgstr ""
 
@@ -6983,7 +7025,7 @@ msgstr ""
 msgid "the warnings in force."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:183
+#: contents/ui/components/weathermap/HelpPanel.qml:189
 msgid "the wind and the temperature under the pointer."
 msgstr ""
 
@@ -6991,7 +7033,7 @@ msgstr ""
 msgid "the wind you feel, shaped by the relief."
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:103
+#: contents/ui/components/weathermap/HelpPanel.qml:109
 msgid "thin, normal or thick."
 msgstr ""
 
@@ -7040,7 +7082,7 @@ msgstr ""
 msgid "your location"
 msgstr ""
 
-#: contents/ui/components/weathermap/HelpPanel.qml:178
+#: contents/ui/components/weathermap/HelpPanel.qml:184
 msgid "zoom in or out."
 msgstr ""
 

@@ -33,7 +33,7 @@ Rectangle {
 
     readonly property var names: ({
         wind: i18n("Wind"), radar: i18n("Radar"), satellite: i18n("Satellite"),
-        precipitation: i18n("Precipitation"), clouds: i18n("Cloud cover"), temperature: i18n("Temperature"),
+        precipitation: i18n("Precipitation"), clouds: i18n("Cloud cover"), fog: i18n("Fog"), stratus: i18n("Low cloud"), temperature: i18n("Temperature"),
         pressure: i18n("Pressure"), isobars: i18n("Isobars"), humidity: i18n("Relative humidity"), dewpoint: i18n("Dew point"), airquality: i18n("Air quality")
     })
     // How long a full row stays before it fades out (ms).

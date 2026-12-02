@@ -346,34 +346,40 @@ WidgetTemp.TempLayerGL = (function () {
       return (this.programs[sd.variantName] = { p: p, loc: loc, vao: vao });
     },
     /** The texture of a data array (made once): R16F floats, RG16F pairs
-        ('rg'), R8 bytes ('r8'), or RGBA8 bytes ('rgba', 'rgba-nearest').
+        ('rg'), RGBA16F quads ('rgba16f'), R8 bytes ('r8'), RGB8 bytes
+        ('rgb8'), RGBA8 bytes ('rgba', 'rgba-nearest'), or a 3D block of
+        R8 bytes w x h x depth ('r8-3d', a sampler3D).
         unit: the texture unit it is bound to. */
-    texture: function (gl, unit, data, w, h, kind) {
-      var hit = this.textures.get(data);
+    texture: function (gl, unit, data, w, h, kind, depth) {
+      var hit = this.textures.get(data), target = kind === 'r8-3d' ? gl.TEXTURE_3D : gl.TEXTURE_2D;
       // The unit first: a new texture is bound to make it, and bound on the
       // unit still active it would take the place of the one before.
       gl.activeTexture(gl.TEXTURE0 + unit);
       if (!hit) {
         var t0 = this.timings ? performance.now() : 0, tex = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.bindTexture(target, tex);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
         gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
         gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
         var filter = kind === 'rgba-nearest' ? gl.NEAREST : gl.LINEAR;
-        if (kind === 'rgba' || kind === 'rgba-nearest') gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+        if (kind === 'r8-3d') gl.texImage3D(target, 0, gl.R8, w, h, depth, 0, gl.RED, gl.UNSIGNED_BYTE, data);
+        else if (kind === 'rgb8') gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, w, h, 0, gl.RGB, gl.UNSIGNED_BYTE, data);
+        else if (kind === 'rgba16f') gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.FLOAT, data);
+        else if (kind === 'rgba' || kind === 'rgba-nearest') gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
         else if (kind === 'r8') gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, w, h, 0, gl.RED, gl.UNSIGNED_BYTE, data);
         else if (kind === 'rg') gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, w, h, 0, gl.RG, gl.FLOAT, data);
         else gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, w, h, 0, gl.RED, gl.FLOAT, data);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(target, gl.TEXTURE_MIN_FILTER, filter);
+        gl.texParameteri(target, gl.TEXTURE_MAG_FILTER, filter);
+        gl.texParameteri(target, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(target, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        if (target === gl.TEXTURE_3D) gl.texParameteri(target, gl.TEXTURE_WRAP_R, gl.CLAMP_TO_EDGE);
         hit = { tex: tex, used: 0 };
         this.textures.set(data, hit);
         if (this.timings) note(this.timings.upload, performance.now() - t0);
       }
       hit.used = this.frame;
-      gl.bindTexture(gl.TEXTURE_2D, hit.tex);
+      gl.bindTexture(target, hit.tex);
       return hit.tex;
     },
     /** Drop the textures no draw has used for a few frames. */

@@ -284,7 +284,7 @@ function tempAddStop(stops, unit) {
  * wind: its particles are drawn on a canvas over the map, so over every
  * layer whatever its place here, which orders the column only.
  */
-var WEATHER_STACK = ["radar", "satellite", "wind", "isobars", "precipitation", "clouds",
+var WEATHER_STACK = ["radar", "satellite", "wind", "isobars", "precipitation", "fog", "stratus", "clouds",
     "temperature", "pressure", "humidity", "dewpoint", "airquality"];
 
 /**

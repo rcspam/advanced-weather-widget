@@ -2035,7 +2035,7 @@ var WidgetMapLibreAdapter = function (maplibregl) {
   // restack() puts every layer back at its place, with as few moves as it
   // can, after a new order and on each 'styledata' (a layer added some
   // other way).
-  var STACK_DEFAULT = ['radar', 'satellite', 'isobars', 'precipitation', 'clouds',
+  var STACK_DEFAULT = ['radar', 'satellite', 'isobars', 'precipitation', 'fog', 'stratus', 'clouds',
     'temperature', 'pressure', 'humidity', 'dewpoint', 'airquality'];
   var stackOrder = STACK_DEFAULT.slice(), restacking = false;
   /** The ids of order known, once each; a missing one right after its
@@ -2071,6 +2071,8 @@ var WidgetMapLibreAdapter = function (maplibregl) {
     if (id === 'lv-iso-label') return ['isobars', 1];
     if (id === 'lv-precip-gl') return ['precipitation', 0];
     if (id === 'lv-clouds-gl') return ['clouds', 0];
+    if (id === 'lv-fog-gl') return ['fog', 0];
+    if (id === 'lv-stratus-gl') return ['stratus', 0];
     if (id === 'lv-temp-gl' || id === TEMP_LAYER) return ['temperature', 0];
     if (id === 'lv-pres-gl' || id === 'lv-pres') return ['pressure', 0];
     if (id === 'lv-humidity-gl') return ['humidity', 0];

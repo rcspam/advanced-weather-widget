@@ -329,6 +329,8 @@
     <!-- Weather Map: the layers drawn with the global model alone, their
          "Regional models" option off (wind, temperature), JSON list of ids -->
     <entry name="weatherMapRegionalOff" type="String"><default>[]</default></entry>
+    <!-- Weather Map: the fog layer draws the edge of each model's area (ICON-D2, ICON-EU) -->
+    <entry name="weatherMapFogLimits"   type="Bool"><default>false</default></entry>
     <!-- Weather Map: the most its web profile's HTTP cache keeps on disk, in MB
          (250 | 500 | 1024 | 2048). Read when the profile is made: a new size
          applies at the next Plasma start. -->
