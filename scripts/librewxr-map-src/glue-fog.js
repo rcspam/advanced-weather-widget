@@ -543,7 +543,9 @@ var WidgetFog = (function () {
     if (opts.limits) {
       var row = document.createElement('div');
       row.className = 'lv-fog-limits';
-      row.style.cssText = 'display:flex;gap:12px;align-items:center;margin-top:4px;font-size:11px';
+      // Its own row under the bar, across the box: left to the grid's
+      // auto-placement it lands in the free cell above the unit.
+      row.style.cssText = 'grid-column:1/-1;grid-row:3;display:flex;gap:12px;align-items:center;margin-top:4px;font-size:11px';
       [[opts.d2Line, 'ICON-D2'], [opts.euLine, 'ICON-EU']].forEach(function (p) {
         var s = document.createElement('span');
         s.style.cssText = 'display:inline-flex;align-items:center;gap:5px';
