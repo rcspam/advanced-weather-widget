@@ -141,7 +141,8 @@ var WidgetAnim = (function () {
       where either is. */
   function midPacked(a, b) {
     return a.map(function (pa, k) {
-      var pb = b[k], out = new Uint8Array(pa.length);
+      // The type of the parts kept (bytes for most, 16 bits for the low cloud).
+      var pb = b[k], out = new pa.constructor(pa.length);
       for (var i = 0; i < pa.length; i++) out[i] = pa[i] === PACK_NAN || pb[i] === PACK_NAN ? PACK_NAN : (pa[i] + pb[i] + 1) >> 1;
       return out;
     });

@@ -676,6 +676,13 @@ Item {
         call("animSetRegional", off);
     }
 
+    // The fog layer draws the edge of each model's area.
+    readonly property bool fogLimits: Plasmoid.configuration.weatherMapFogLimits
+    function setFogLimits(on) {
+        Plasmoid.configuration.weatherMapFogLimits = on;
+        call("fogOptions", { limits: on });
+    }
+
     // The wind's height.
     readonly property var windLevelChoices: [["10m", i18n("10 m")], ["700hPa", i18n("700 hPa")]]
     readonly property string windLevel: Plasmoid.configuration.librewxrWindLevel === "700hPa" ? "700hPa" : "10m"
@@ -686,7 +693,7 @@ Item {
 
     // The layers switched on, kept in weatherMapLayers.
     readonly property var layerIds: ["radar", "satellite"].concat(animLayerIds)
-    readonly property var animLayerIds: ["wind", "temperature", "precipitation", "clouds", "pressure", "isobars", "humidity", "dewpoint", "airquality"]
+    readonly property var animLayerIds: ["wind", "temperature", "precipitation", "clouds", "fog", "stratus", "pressure", "isobars", "humidity", "dewpoint", "airquality"]
     readonly property var layersSaved: jsonOf(Plasmoid.configuration.weatherMapLayers, {})
     // The layers taken out of the column (the radar always stays).
     readonly property var disabledLayers: jsonOf(Plasmoid.configuration.weatherMapDisabledLayers, [])
@@ -956,12 +963,12 @@ Item {
     function _layerChoices() {
         return jsCall("precipSetKinds", precipKinds) + jsCall("cloudSetLevels", cloudLevels)
             + jsCall("aqSetPollutant", pollutant) + jsCall("isoSetOptions", isobars)
-            + jsCall("animSetRegional", regionalOff);
+            + jsCall("animSetRegional", regionalOff) + jsCall("fogOptions", { limits: fogLimits });
     }
 
     // The opacity of each layer, in percent: the temperature's is the
     // Radar settings' one, the others are kept in weatherMapOpacities.
-    readonly property var opacityDefaults: ({ radar: 80, satellite: 60, wind: 100, precipitation: 80, clouds: 70, pressure: 60, isobars: 80, humidity: 60, dewpoint: 60, airquality: 60 })
+    readonly property var opacityDefaults: ({ radar: 80, satellite: 60, wind: 100, precipitation: 80, clouds: 70, fog: 85, stratus: 70, pressure: 60, isobars: 80, humidity: 60, dewpoint: 60, airquality: 60 })
     readonly property var opacities: Object.assign({}, opacityDefaults, jsonOf(Plasmoid.configuration.weatherMapOpacities, {}), { temperature: tempOpacity })
     function setOpacity(id, pct) {
         if (id === "temperature") {
@@ -1301,6 +1308,12 @@ Item {
             "cloud_low": i18nc("@item cloud level", "Low"),
             "humidity": i18n("Humidity"),
             "dewpoint": i18n("Dew point"),
+            "fogChance": i18nc("@label legend of the fog layer", "Fog chance"),
+            "fogReadout": i18nc("@label chance of fog at the map pointer, %1 a percentage", "Fog chance: %1"),
+            "stratusTop": i18nc("@label low cloud at the map pointer, %1 its top", "Low cloud, top about %1"),
+            "stratusUnder": i18nc("@label the map pointer is under the low cloud, %1 its top", "Under the low cloud (top about %1)"),
+            "stratusOver": i18nc("@label the map pointer is above the low cloud, %1 its top", "Above the low cloud (top about %1)"),
+            "stratusThick": i18nc("@label low cloud at the map pointer", "Low cloud: thick, no top under 3000 m"),
             "aqDust": i18n("Dust")
         };
         // The live wind and temperature stay off (wind=0, temp=0): the
@@ -1483,7 +1496,7 @@ Item {
     // One letter per layer, the same in every language: it switches the
     // layer on or off as a click on its icon does. Shown in the icons' tips.
     readonly property var layerKeys: ({ radar: "R", satellite: "S", wind: "V", temperature: "T", precipitation: "P",
-        clouds: "N", pressure: "B", isobars: "I", humidity: "H", dewpoint: "D", airquality: "A" })
+        clouds: "N", fog: "F", stratus: "G", pressure: "B", isobars: "I", humidity: "H", dewpoint: "D", airquality: "A" })
     function keyLayer(id) {
         if (layerEnabled(id))
             toggleLayer(id, !layerOn(id));

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="26" viewBox="0 0 30 26">
+<title>grisaille</title>
+<path d="M3 21 L11 7 L15 13 L18 9 L27 21 Z" fill="none" stroke="#c7cbd1" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="2" y="14" width="26" height="7" rx="3.5" fill="#c7cbd1"/>
+</svg>

@@ -291,7 +291,7 @@ window.setTempUnit = function (u) {
 };
 
 // The stack of the weather layers, chosen in the widget settings: ids top
-// first (radar, satellite, precipitation, clouds, temperature, pressure,
+// first (radar, satellite, precipitation, fog, stratus, clouds, temperature, pressure,
 // humidity, dewpoint, airquality); the isobars go over the highest field.
 window.setLayerOrder = function (order) {
   if (_widgetAdapter.setLayerOrder) _widgetAdapter.setLayerOrder(order);
@@ -1466,7 +1466,7 @@ var ANIM_OPACITY = {
   radar: function (p) { if (animOverlays) animOverlays.radar.setOpacity(p / 100); },
   satellite: function (p) { if (animOverlays) animOverlays.satellite.setOpacity(p / 100); },
   pressure: 'presSetOpacity', isobars: 'isoSetOpacity', airquality: 'aqSetOpacity', precipitation: 'precipSetOpacity',
-  clouds: 'cloudSetOpacity', humidity: 'humiditySetOpacity', dewpoint: 'dewpointSetOpacity'
+  clouds: 'cloudSetOpacity', fog: 'fogSetOpacity', stratus: 'stratusSetOpacity', humidity: 'humiditySetOpacity', dewpoint: 'dewpointSetOpacity'
 };
 
 /** Layer id's opacity, in percent (0 to 100). */
@@ -1618,7 +1618,7 @@ document.addEventListener('mousemove', function (e) {
 // (clicked, or given it when the popup opens), the widget's own shortcuts
 // get no key. Before MapLibre (capture), so the arrows step and do not pan.
 var ANIM_LAYER_KEYS = { R: 'radar', S: 'satellite', V: 'wind', T: 'temperature', P: 'precipitation',
-  N: 'clouds', B: 'pressure', I: 'isobars', H: 'humidity', D: 'dewpoint', A: 'airquality' };
+  N: 'clouds', F: 'fog', G: 'stratus', B: 'pressure', I: 'isobars', H: 'humidity', D: 'dewpoint', A: 'airquality' };
 // Ctrl and + or -, from the widget: the map zooms as with its buttons.
 window.animZoom = function (d) {
   var m = _widgetAdapter ? _widgetAdapter.getMap() : null;
