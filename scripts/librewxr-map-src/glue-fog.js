@@ -382,9 +382,19 @@ var WidgetFog = (function () {
     return 1;
   }
 
+  /** How often the layer was right when it showed fog (%), by how far
+      ahead the hour shown is: the cameras of the Vosges, 27 Nov. to
+      2 Dec. 2026, chance over 45 %. ICON-D2 up to 12 h: 27 right out of
+      56; 24 to 47 h: 23 of 78, 24 of 76; ECMWF past 48 h: 11 of 82.
+      Past hours: as the nearest ones. */
+  function accuracy(validMs, nowMs) {
+    var h = (validMs - nowMs) / 3600e3;
+    return h <= 12 ? 50 : h <= 48 ? 30 : 15;
+  }
+
   if (typeof module !== 'undefined' && typeof window === 'undefined') {
     module.exports = { sat: sat, esw: esw, esi: esi, heights: heights, value: value, chance: chance, pack: pack, unpack: unpack,
-      columnAt: columnAt, pickColumn: pickColumn, inUse: inUse, blend: blend, ecSkipped: ecSkipped, rampWeight: rampWeight, fileOrder: fileOrder, cleanGround: cleanGround, cropWorld: cropWorld,
+      columnAt: columnAt, pickColumn: pickColumn, inUse: inUse, blend: blend, ecSkipped: ecSkipped, rampWeight: rampWeight, accuracy: accuracy, fileOrder: fileOrder, cleanGround: cleanGround, cropWorld: cropWorld,
       EU: EU, EU_BOX: EU_BOX, EC_BOX: EC_BOX, VARS: VARS, T: T, opts: opts };
     return null;
   }
@@ -810,7 +820,9 @@ var WidgetFog = (function () {
   addReadout(track, function (t, ll) {
     var r = fogAt(ll.lat, ll.lng);
     if (!r || r.chance < 0.1) return '';
-    return readoutRow(FOG, opts.color, tr('fogReadout', 'Fog chance: %1').replace('%1', localNumber(Math.round(r.chance * 10) * 10, 0) + ' %'));
+    var g = t.layer.grid, at = g.times && g.times[0] != null ? g.times[0] * 1000 : null;
+    var text = tr('fogReadout', 'Fog: %1 (accuracy %2)').replace('%1', localNumber(Math.round(r.chance * 10) * 10, 0) + ' %');
+    return readoutRow(FOG, opts.color, text.replace('%2', at != null ? localNumber(accuracy(at, Date.now()), 0) + ' %' : '?'));
   });
 
   return { value: value, chance: chance, pack: pack, unpack: unpack, columnAt: columnAt, pickColumn: pickColumn, inUse: inUse, opts: opts, MODEL: MODEL, EU_MODEL: EU_MODEL, EC_MODEL: EC_MODEL };

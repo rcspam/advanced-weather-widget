@@ -233,3 +233,12 @@ test('ECMWF read where ICON-EU gives way', () => {
   assert.ok(F.ecSkipped(ref + 15 * H, covers, 15));
   assert.ok(!F.ecSkipped(ref + 18 * H, covers, 15), 'ICON-EU under full weight from 18 h: ECMWF needed');
 });
+
+test('accuracy: by how far ahead the hour shown is', () => {
+  const now = Date.UTC(2026, 11, 3, 12), h = 3600e3;
+  assert.equal(F.accuracy(now - 6 * h, now), 50);
+  assert.equal(F.accuracy(now + 12 * h, now), 50);
+  assert.equal(F.accuracy(now + 15 * h, now), 30);
+  assert.equal(F.accuracy(now + 48 * h, now), 30);
+  assert.equal(F.accuracy(now + 51 * h, now), 15);
+});

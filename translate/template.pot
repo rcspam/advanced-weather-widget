@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Advanced Weather Widget\n"
 "Report-Msgid-Bugs-To: https://github.com/pnedyalkov91/advanced-weather-widget/issues\n"
-"POT-Creation-Date: 2026-12-02 19:27+0100\n"
+"POT-Creation-Date: 2026-12-03 20:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2125,8 +2125,8 @@ msgid "Fog chance"
 msgstr ""
 
 #: contents/ui/components/WeatherMapView.qml:1312
-msgctxt "@label chance of fog at the map pointer, %1 a percentage"
-msgid "Fog chance: %1"
+msgctxt "@label chance of fog at the map pointer, %1 a percentage; %2 how often the layer was right when it showed fog that far ahead, a percentage"
+msgid "Fog: %1 (accuracy %2)"
 msgstr ""
 
 #: contents/ui/components/weathermap/LayerPanel.qml:1249
