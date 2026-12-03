@@ -366,7 +366,9 @@ var WidgetAnim = (function () {
 
   /* At most n jobs at once, the others wait their turn: the layers of an
      animation share one, since the file reader runs out of memory past a
-     few reads at a time. */
+     few reads at a time. Its heap cannot grow (om_file_format.web.wasm):
+     two fog files read together ran it out (Aborted(OOM), 2026-12-03),
+     whatever the device's memory. */
   function Gate(n) {
     this.n = n;
     this.free = n;
@@ -375,11 +377,15 @@ var WidgetAnim = (function () {
 
   /** fn() once weight places are free (1 by default; at most n, for a
       large grid whose read needs that much of the reader's memory); its
-      promise. */
-  Gate.prototype.run = function (fn, weight) {
-    var self = this, w = Math.max(1, Math.min(this.n, weight || 1));
+      promise. prio (ms from now of the hour read): among the jobs
+      waiting, the lowest goes first, those without one last, in turn. */
+  Gate.prototype.run = function (fn, weight, prio) {
+    var self = this, w = Math.max(1, Math.min(this.n, weight || 1)), p = prio == null ? Infinity : prio;
     return new Promise(function (resolve) {
-      if (!self.waiting.length && self.free >= w) { self.free -= w; resolve(); } else self.waiting.push({ weight: w, go: resolve });
+      if (!self.waiting.length && self.free >= w) { self.free -= w; resolve(); return; }
+      var k = self.waiting.length;
+      while (k > 0 && self.waiting[k - 1].prio > p) k--;
+      self.waiting.splice(k, 0, { weight: w, prio: p, go: resolve });
     }).then(fn).then(function (v) { self._done(w); return v; }, function (err) { self._done(w); throw err; });
   };
 
@@ -571,7 +577,7 @@ var WidgetAnim = (function () {
         return k;
       }
       var t0 = Date.now(), read = function () { return loader._readVars({ url: url, validMs: validMs }, vars); };
-      return (self.gate ? self.gate.run(read, self.weight) : read()).then(function (e) {
+      return (self.gate ? self.gate.run(read, self.weight, Math.abs(validMs - self.now())) : read()).then(function (e) {
         if (self.stopped) return null;
         var fr = make(e);
         console.log('[anim] ' + url.split('/').slice(-3).join('/') + ' ' + self.field.store + ' in ' + (Date.now() - t0) + ' ms');

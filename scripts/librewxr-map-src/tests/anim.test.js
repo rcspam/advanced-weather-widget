@@ -1563,3 +1563,27 @@ test('Frames of the global model: a failure drops nothing', async () => {
   await assert.rejects(f.load(), /offline/);
   assert.equal(f.done, false);
 });
+
+test('Gate: among the jobs waiting, the nearest in time goes first', async () => {
+  const g = new A.Gate(1), order = [];
+  let release;
+  const first = g.run(() => new Promise((r) => { release = r; }));
+  const job = (name, prio) => g.run(async () => { order.push(name); }, 1, prio);
+  const all = Promise.all([job('far', 90), job('near', 3), job('mid', 30), job('none')]);
+  await new Promise((r) => setImmediate(r));
+  release();
+  await first; await all;
+  // no priority: after those with one, in turn
+  assert.deepEqual(order, ['near', 'mid', 'far', 'none']);
+});
+
+test('Frames: a read asks the gate by its distance to now', async () => {
+  const H = 3600e3, seen = [];
+  const gate = { run: (fn, w, prio) => { seen.push(prio); return fn(); } };
+  const loader = { base: 'b/', model: 'ecmwf_ifs025', _readVars: async () => ({ ny: 1, nx: 1, data: [new Float32Array(1)] }) };
+  const f = new A.Frames(loader, { now: () => 10 * H, gate });
+  await f._fetch('u', 16 * H, 'k', ['temperature_2m'], () => ({ meta: {}, parts: [] }));
+  await f._fetch('u', 7 * H, 'k2', ['temperature_2m'], () => ({ meta: {}, parts: [] }));
+  assert.deepEqual(seen, [6 * H, 3 * H]);
+});
+

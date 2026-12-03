@@ -184,3 +184,52 @@ test('the column around ICON-D2 named after the outer model', () => {
   assert.equal(F.pickColumn(null, null, g, null, 1, 1, 'ec').model, 'ec');
   assert.equal(F.pickColumn(null, null, g, null, 1, 1).model, 'eu');
 });
+
+test('ECMWF left out where ICON-EU has the hour and the next', () => {
+  const H = 3600e3, ref = Date.parse('2026-12-03T06:00Z');
+  const covers = (t) => F.EU.hasFile(t, F.EU.runFor(t, ref));
+  assert.ok(F.ecSkipped(ref + 3 * H, covers, 3));
+  assert.ok(F.ecSkipped(ref + 27 * H, covers, 3));
+  assert.ok(!F.ecSkipped(ref + 30 * H, covers, 3), 'its last file: ECMWF read for the fade after it');
+  assert.ok(!F.ecSkipped(ref + 33 * H, covers, 3));
+  assert.ok(F.ecSkipped(ref - 24 * H, covers, 3), 'the past: ICON-EU has it');
+  assert.ok(!F.ecSkipped(ref, () => false, 3), 'no ICON-EU: ECMWF everywhere');
+});
+
+test('the chance blended across models: ICON-D2 fading into the one around, ICON-EU into ECMWF', () => {
+  const B = F.blend;
+  // ICON-D2 alone in full; inside it, the outer models never show
+  assert.equal(B(0.8, 1, 0.1, 1, 0.2), 0.8);
+  // halfway through ICON-D2's last step: half of each
+  assert.ok(Math.abs(B(0.8, 0.5, 0.2, 1, null) - 0.5) < 1e-9);
+  // ICON-EU fading into ECMWF
+  assert.ok(Math.abs(B(null, 0, 0.6, 0.25, 0.2) - 0.3) < 1e-9);
+  // ECMWF not read (ICON-EU there in full)
+  assert.equal(B(null, 0, 0.6, 1, null), 0.6);
+  // ICON-EU fading with no ECMWF behind it: fades out
+  assert.ok(Math.abs(B(null, 0, 0.6, 0.5, null) - 0.3) < 1e-9);
+  // nothing
+  assert.equal(B(null, 0, null, 0, null), 0);
+  // ICON-D2 fading with nothing around: fades out
+  assert.ok(Math.abs(B(0.8, 0.25, null, 0, null) - 0.2) < 1e-9);
+});
+
+test('a model gives way over the 15 hours before its first missing picture', () => {
+  const H = 3600e3, times = [0, 3, 6, 9, 12, 15, 18, 21, 24].map((h) => h * H);
+  const gone = (j) => j >= 7;                     // last file at 18 h
+  const w = (h) => F.rampWeight(times, gone, h * H, 15 * H);
+  assert.equal(w(0), 1);
+  assert.equal(w(6), 1);
+  assert.ok(Math.abs(w(9) - 0.8) < 1e-9);
+  assert.ok(Math.abs(w(18) - 0.2) < 1e-9);
+  assert.ok(Math.abs(w(19.5) - 0.1) < 1e-9);
+  assert.equal(F.rampWeight(times, () => false, 18 * H, 15 * H), 1);   // nothing missing
+});
+
+test('ECMWF read where ICON-EU gives way', () => {
+  const H = 3600e3, ref = Date.parse('2026-12-03T06:00Z');
+  const covers = (t) => F.EU.hasFile(t, F.EU.runFor(t, ref));
+  assert.ok(F.ecSkipped(ref, covers, 15));
+  assert.ok(F.ecSkipped(ref + 15 * H, covers, 15));
+  assert.ok(!F.ecSkipped(ref + 18 * H, covers, 15), 'ICON-EU under full weight from 18 h: ECMWF needed');
+});

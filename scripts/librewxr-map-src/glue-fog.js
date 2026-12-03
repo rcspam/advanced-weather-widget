@@ -339,19 +339,52 @@ var WidgetFog = (function () {
     return c ? { c: c, model: outer || 'eu' } : null;
   }
 
-  /** The models drawn with grid g (ECMWF's, g.d2 and g.eu those of
-      ICON-D2 and ICON-EU at the same time, null when out of their
-      files): { inner: 'd2' or null, outer: 'eu' or 'ec' }. A model is
-      drawn while it has its picture in full; from the hour after its
-      last file (its fade under 1), the next one in place, at once. */
+  /** The models the legend names for grid g (ECMWF's, g.d2 and g.eu
+      those of ICON-D2 and ICON-EU at the same time, null when out of
+      their files): { inner: 'd2' or null, outer: 'eu' or 'ec' }. Over the
+      step after a model's last file it fades into the next one (blend):
+      named while it weighs half or more. */
   function inUse(g) {
-    var full = function (x) { return !!(x && x.fade >= 1); };
+    var full = function (x) { return !!(x && x.fade >= 0.5); };
     return { inner: full(g.d2) ? 'd2' : null, outer: full(g.eu) ? 'eu' : 'ec' };
+  }
+
+  /** The chance drawn from each model's: aD ICON-D2's (null outside it)
+      with its weight wD (its fade, 0 to 1), aE ICON-EU's with wE, aC
+      ECMWF's (null when not read: ICON-EU has the hour). ICON-EU fades
+      into ECMWF, ICON-D2 into those around it; a model fading with none
+      behind it fades out. The shader's own. */
+  function blend(aD, wD, aE, wE, aC) {
+    var o = aE != null && wE > 0 ? (aC != null ? aC + (aE - aC) * wE : aE * wE) : aC;
+    if (aD != null && wD > 0) return o != null ? o + (aD - o) * wD : aD * wD;
+    return o != null ? o : 0;
+  }
+
+  /** Whether ECMWF's picture at t is left unread: ICON-EU, which covers
+      the same box, has t and the aheadH hours after (covers(t)), so it
+      weighs in full and ECMWF never shows there. Over the hours where
+      ICON-EU gives way (rampWeight) ECMWF is read. */
+  function ecSkipped(t, covers, aheadH) {
+    return !!(covers(t) && covers(t + aheadH * 3600e3));
+  }
+
+  // Over the last RAMP_H hours before a model's first missing picture, its
+  // weight goes down to nothing, the next model up: the play shows one
+  // picture a step (3 h), and a switch within one step showed a jump from
+  // 2 km to 25 km.
+  var RAMP_H = 15;
+  /** The weight of a model at time t (ms): 1, down to 0 over rampMs before
+      the first of its times after t that will never come (gone(j)). */
+  function rampWeight(times, gone, t, rampMs) {
+    for (var j = 0; j < times.length; j++) {
+      if (times[j] > t && gone(j)) return Math.max(0, Math.min(1, (times[j] - t) / rampMs));
+    }
+    return 1;
   }
 
   if (typeof module !== 'undefined' && typeof window === 'undefined') {
     module.exports = { sat: sat, esw: esw, esi: esi, heights: heights, value: value, chance: chance, pack: pack, unpack: unpack,
-      columnAt: columnAt, pickColumn: pickColumn, inUse: inUse, fileOrder: fileOrder, cleanGround: cleanGround, cropWorld: cropWorld,
+      columnAt: columnAt, pickColumn: pickColumn, inUse: inUse, blend: blend, ecSkipped: ecSkipped, rampWeight: rampWeight, fileOrder: fileOrder, cleanGround: cleanGround, cropWorld: cropWorld,
       EU: EU, EU_BOX: EU_BOX, EC_BOX: EC_BOX, VARS: VARS, T: T, opts: opts };
     return null;
   }
@@ -397,7 +430,8 @@ var WidgetFog = (function () {
     // Pictures read from ICON's native grid (glue-native.js) since 2026-12-02:
     // a new name, so none of the lat-lon files' pictures is mixed in.
     id: 'fog', store: 'fog-icon-native-1', vars: VARS,
-    // 8 variables a file of 0.9 million points: one read at a time.
+    // 8 variables a file of 0.9 million points: one read at a time (the
+    // reader's heap cannot grow: see Gate).
     parallel: 1,
     read: readFile,
     unpack: unpack,
@@ -409,7 +443,8 @@ var WidgetFog = (function () {
     // ECMWF's files and runs (6 days), once the ground heights are in;
     // ICON-D2's and ICON-EU's pictures read along (f.d2, f.eu), each grid
     // of ECMWF bringing theirs at the same position (g.d2, g.eu, null or
-    // with a fade under 1 past their files: see inUse).
+    // with a fade under 1 past their files: see blend). ECMWF is not read
+    // where ICON-EU has the hour (ecSkipped): its grid there has no values.
     frames: function (loader, o) {
       var c = copy(o);
       c.fileModel = EC_MODEL;
@@ -424,19 +459,71 @@ var WidgetFog = (function () {
       var d2 = f.d2 = along(MODEL, 'd2'), eu = f.eu = along(EU_MODEL, 'eu');
       eu.schedule = EU;
       var both = [d2, eu], names = { d2: 'ICON-D2', eu: 'ICON-EU' };
-      var load = f.load, dress = f._dress, stop = f.stop, pause = f.pause, newRun = f.newRun;
+      var load = f.load, dress = f._dress, stop = f.stop, pause = f.pause, newRun = f.newRun, plan = f._plan, gridAt = f.gridAt, grid = f.grid;
+      var euRef = null, skipped = {}, ecPlan = null;
+      function covers(t) {
+        if (euRef == null) return false;
+        var r = EU.runFor(t, euRef);
+        return r != null && EU.hasFile(t, r);
+      }
+      f._plan = function (latest) {
+        var p = ecPlan = plan.call(f, latest);
+        return {
+          runOf: function (t) { return skipped[t] ? null : p.runOf(t); },
+          between: p.between
+        };
+      };
+      // ICON-EU's pictures that did not come: ECMWF read there after all.
+      function fillGaps() {
+        if (!ecPlan || f.stopped) return;
+        for (var i = 0; i < f.times.length; i++) {
+          var t = f.times[i];
+          var whole = true;
+          for (var j = i; j < f.times.length && f.times[j] <= t + RAMP_H * 3600e3; j++) if (!eu.packed[j]) whole = false;
+          if (skipped[t] && !whole) {
+            delete skipped[t];
+            f.failed[i] = false;
+            f._read(i, ecPlan.runOf(t));
+          }
+        }
+      }
       f.load = function () {
         return loadSurfaces().then(function () {
-          [['d2', d2], ['eu', eu]].forEach(function (p) {
-            p[1].load().catch(function (err) { console.warn('[anim] fog, ' + names[p[0]] + ': ' + err); });
+          return eu._latest().then(function (l) { return Date.parse(l.reference_time); }, function () { return null; });
+        }).then(function (ref) {
+          euRef = ref;
+          f.times.forEach(function (t) { if (ecSkipped(t, covers, RAMP_H)) skipped[t] = true; });
+          var ends = [d2, eu].map(function (x, k) {
+            return x.load().catch(function (err) { console.warn('[anim] fog, ' + names[k ? 'eu' : 'd2'] + ': ' + err); });
           });
+          ends[1].then(fillGaps);
           return load.call(f);
         });
       };
+      // A picture of ECMWF left unread: a grid without values, with the
+      // others' pictures.
+      function bare(pos) {
+        var i = Math.floor(pos);
+        if (!skipped[f.times[i]]) return null;
+        return f._dress({ box: EC_BOX, times: [f.timeAt(pos) / 1000], values: null }, pos);
+      }
+      f.gridAt = function (pos) { return gridAt.call(f, pos) || bare(pos); };
+      var ready = f.ready, progress = f.progress;
+      f.ready = function (i) { return ready.call(f, i) || !!skipped[f.times[i]] && (eu.ready(i) || eu.gone(i)); };
+      // The three models' reading together, for the loading bar.
+      f.progress = function () {
+        var p = [progress.call(f), d2.progress(), eu.progress()];
+        return { done: p[0].done + p[1].done + p[2].done, total: p[0].total + p[1].total + p[2].total };
+      };
+      f.grid = function (i) { return grid.call(f, i) || bare(i); };
       f._dress = function (g, pos) {
         g = dress.call(f, g, pos);
-        g.d2 = d2.fineAt(pos);
-        g.eu = eu.fineAt(pos);
+        var t = f.timeAt(pos);
+        [['d2', d2], ['eu', eu]].forEach(function (p) {
+          var x = p[1].fineAt(pos);
+          if (x) x.fade *= rampWeight(p[1].times, function (j) { return p[1].gone(j); }, t, RAMP_H * 3600e3);
+          g[p[0]] = x;
+        });
         return g;
       };
       f.stop = function () { both.forEach(function (x) { x.stop(); }); stop.call(f); };
@@ -494,12 +581,31 @@ var WidgetFog = (function () {
     'bool inBox(vec2 size, vec2 k) { return k.x >= -0.5 && k.y >= -0.5 && k.x <= size.x - 0.5 && k.y <= size.y - 0.5; }'
   ].join('\n') + '\n';
 
+  // Three models at once (ICON-D2, ICON-EU fading into ECMWF) take 22
+  // texture units; with 16 (the least WebGL 2 gives), two: ICON-EU then
+  // gives way to ECMWF at once.
+  var THREE = (function () {
+    try {
+      var c = document.createElement('canvas').getContext('webgl2'), n = c ? c.getParameter(c.MAX_TEXTURE_IMAGE_UNITS) : 16;
+      var lose = c && c.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      return n >= 23;
+    } catch (e) { return false; }
+  })();
+  function chanceGlsl(names, size, tiles, mix, cell) {
+    return 'smoothstep(' + LO.toFixed(1) + ', ' + HI.toFixed(1) + ', satAt(' + names.join(', ') + ', ' + size + ', ' + tiles + ', ' + mix + ', ' + cell + ', h))';
+  }
+  var D2_NAMES = ['u_ca', 'u_cb', 'u_z0', 'u_ta', 'u_tb', 'u_sa', 'u_sb'];
+  var EU_NAMES = ['u_ea', 'u_eb', 'u_ez0', 'u_eta', 'u_etb', 'u_esa', 'u_esb'];
+  var EC_NAMES = ['u_fa', 'u_fb', 'u_fz0', 'u_fta', 'u_ftb', 'u_fsa', 'u_fsb'];
   var FS = WidgetTemp.TempLayerGL.FS_HEAD + WidgetRelief.GLSL + MODEL_GLSL + [
-    'uniform sampler2D u_ca, u_cb, u_z0, u_ta, u_tb, u_sa, u_sb;',          // ICON-D2
-    'uniform sampler2D u_ea, u_eb, u_ez0, u_eta, u_etb, u_esa, u_esb;',     // around it: ICON-EU or ECMWF
-    'uniform float u_mix, u_emix, u_d2, u_eu, u_opacity, u_lines;',        // u_d2, u_eu: drawn (1) or not (0)
-    'uniform vec4 u_box, u_ebox;',         // west, south, dLon, dLat
-    'uniform vec2 u_tiles, u_esize, u_etiles;',
+    'uniform sampler2D ' + D2_NAMES.join(', ') + ';',          // ICON-D2
+    'uniform sampler2D ' + EU_NAMES.join(', ') + ';',          // around it: ICON-EU (or ECMWF with two models)
+    THREE ? 'uniform sampler2D ' + EC_NAMES.join(', ') + ';' : '',   // ECMWF
+    // u_d2, u_eu: their weight (fade), 0 not drawn; u_ec: ECMWF drawn (1) or not
+    'uniform float u_mix, u_emix, u_fmix, u_d2, u_eu, u_ec, u_opacity, u_lines;',
+    'uniform vec4 u_box, u_ebox, u_fbox;',   // west, south, dLon, dLat
+    'uniform vec2 u_tiles, u_esize, u_etiles, u_fsize, u_ftiles;',
     'uniform vec3 u_col, u_lineD2, u_lineEU;',
     'void main() {',
     '  float lat; gridUv(lat);',
@@ -508,14 +614,20 @@ var WidgetFog = (function () {
     // a pixel across, in cells of each grid (out of the branches: derivatives)
     '  vec2 dxd = dFdx(cd), dyd = dFdy(cd), dxe = dFdx(ce), dye = dFdy(ce);',
     '  float h = reliefHeight(), a = 0.0;',
-    '  if (u_d2 > 0.5 && usable(u_ca, u_size, cd)) a = smoothstep(' + LO.toFixed(1) + ', ' + HI.toFixed(1) + ', satAt(u_ca, u_cb, u_z0, u_ta, u_tb, u_sa, u_sb, u_size, u_tiles, u_mix, cd, h));',
-    '  else if (u_eu > 0.5 && usable(u_ea, u_esize, ce)) a = smoothstep(' + LO.toFixed(1) + ', ' + HI.toFixed(1) + ', satAt(u_ea, u_eb, u_ez0, u_eta, u_etb, u_esa, u_esb, u_esize, u_etiles, u_emix, ce, h));',
+    // blend() of JavaScript: -1 for a model without a value here
+    '  float aE = u_eu > 0.0 && usable(u_ea, u_esize, ce) ? ' + chanceGlsl(EU_NAMES, 'u_esize', 'u_etiles', 'u_emix', 'ce') + ' : -1.0;',
+    THREE ? '  vec2 cf = (ll - u_fbox.xy) / u_fbox.zw;' : '',
+    THREE ? '  float aC = u_ec > 0.5 && usable(u_fa, u_fsize, cf) ? ' + chanceGlsl(EC_NAMES, 'u_fsize', 'u_ftiles', 'u_fmix', 'cf') + ' : -1.0;' : '  float aC = -1.0;',
+    '  float o = aE >= 0.0 ? (aC >= 0.0 ? mix(aC, aE, u_eu) : aE * u_eu) : aC;',
+    '  float aD = u_d2 > 0.0 && usable(u_ca, u_size, cd) ? ' + chanceGlsl(D2_NAMES, 'u_size', 'u_tiles', 'u_mix', 'cd') + ' : -1.0;',
+    '  if (aD >= 0.0) a = o >= 0.0 ? mix(o, aD, u_d2) : aD * u_d2;',
+    '  else a = max(o, 0.0);',
     '  a *= u_opacity;',
     '  vec4 col = vec4(u_col * a, a);',
     '  if (u_lines > 0.5) {',
     // the edge: a point a pixel away on the other side of it
     '    bool in0 = okAt(u_ca, u_size, floor(cd + 0.5));',
-    '    bool ld = u_d2 > 0.5 && (in0 != okAt(u_ca, u_size, floor(cd + dxd + 0.5)) || in0 != okAt(u_ca, u_size, floor(cd - dxd + 0.5))',
+    '    bool ld = u_d2 >= 0.5 && (in0 != okAt(u_ca, u_size, floor(cd + dxd + 0.5)) || in0 != okAt(u_ca, u_size, floor(cd - dxd + 0.5))',
     '           || in0 != okAt(u_ca, u_size, floor(cd + dyd + 0.5)) || in0 != okAt(u_ca, u_size, floor(cd - dyd + 0.5)));',
     '    bool e0 = inBox(u_esize, ce);',
     '    bool le = e0 != inBox(u_esize, ce + dxe) || e0 != inBox(u_esize, ce - dxe) || e0 != inBox(u_esize, ce + dye) || e0 != inBox(u_esize, ce - dye);',
@@ -537,7 +649,7 @@ var WidgetFog = (function () {
   var relief = new WidgetRelief.Relief();
   /** The textures of a model's two pictures on units at u0 to u0 + 6. */
   function bindModel(gl, u, layer, names, u0, a, b, z, m) {
-    var tx = Math.ceil(m.nx / T), ty = Math.ceil(m.ny / T);
+    var t = m.t || T, tx = Math.ceil(m.nx / t), ty = Math.ceil(m.ny / t);
     layer.texture(gl, u0, a.cells, m.nx, m.ny, 'rgb8'); gl.uniform1i(u[names[0]], u0);
     layer.texture(gl, u0 + 1, b.cells, m.nx, m.ny, 'rgb8'); gl.uniform1i(u[names[1]], u0 + 1);
     layer.texture(gl, u0 + 2, z, m.nx, m.ny); gl.uniform1i(u[names[2]], u0 + 2);
@@ -545,45 +657,66 @@ var WidgetFog = (function () {
     layer.texture(gl, u0 + 4, b.ta, tx, ty, 'rgba16f'); gl.uniform1i(u[names[4]], u0 + 4);
     layer.texture(gl, u0 + 5, a.tb, tx, ty, 'rg'); gl.uniform1i(u[names[5]], u0 + 5);
     layer.texture(gl, u0 + 6, b.tb, tx, ty, 'rg'); gl.uniform1i(u[names[6]], u0 + 6);
-    return [tx * T, ty * T];
+    return [tx * t, ty * t];
   }
-  var D2_NAMES = ['u_ca', 'u_cb', 'u_z0', 'u_ta', 'u_tb', 'u_sa', 'u_sb'];
-  var EU_NAMES = ['u_ea', 'u_eb', 'u_ez0', 'u_eta', 'u_etb', 'u_esa', 'u_esb'];
-  /** The outer model's grid at the time of g (ECMWF's own picture, or
-      ICON-EU's) and its ground: { g, z, model }; null when not in. */
-  function outerOf(g, sh, use) {
-    if (use.outer === 'eu' && surfaces[EU_MODEL]) return { g: g.eu, z: surfaces[EU_MODEL], model: 'eu' };
-    if (!surfaces[EC_MODEL]) return null;
-    return { g: { box: g.box, values: sh.a, valuesB: sh.b, mix: sh.mix }, z: surfaces[EC_MODEL], model: 'ec' };
+  /** A model's grid gr bound on units u0..u0 + 6 (names), its uniforms
+      of size, tiles, box and mix (p: '', 'e' or 'f'). */
+  function bindGrid(gl, u, layer, names, u0, gr, z, p) {
+    var m = gr.box, two = !!(gr.valuesB && gr.mix > 0);
+    var tiles = bindModel(gl, u, layer, names, u0, gr.values, two ? gr.valuesB : gr.values, z.tex, m);
+    gl.uniform2f(u['u_' + p + 'tiles'], tiles[0], tiles[1]);
+    gl.uniform1f(u['u_' + p + 'mix'], two ? gr.mix : 0);
+    if (p) {
+      gl.uniform2f(u['u_' + p + 'size'], m.nx, m.ny);
+      gl.uniform4f(u['u_' + p + 'box'], m.west, m.south, m.dLon, m.dLat);
+    }
+  }
+  /** What grid g brings: each model's grid and weight (ICON-D2 and
+      ICON-EU: their fade, 0 when out; ECMWF: its own picture, null where
+      it was not read). */
+  function parts(g, sh) {
+    var z = surfaces;
+    return {
+      d2: g.d2 && z[MODEL] ? g.d2 : null, wD: g.d2 && z[MODEL] ? g.d2.fade : 0,
+      eu: g.eu && z[EU_MODEL] ? g.eu : null, wE: g.eu && z[EU_MODEL] ? g.eu.fade : 0,
+      ec: g.values && z[EC_MODEL] ? { box: g.box, values: sh ? sh.a : g.values, valuesB: sh ? sh.b : g.valuesB, mix: sh ? sh.mix : g.mix } : null
+    };
   }
   function draw(gl, u, layer) {
     var o = layer.owner, sh = o.shown, g = sh.grid;
     if (!g) return false;
-    var use = inUse(g), out = outerOf(g, sh, use), zd = surfaces[MODEL], dm = boxOf(MODEL), c = F.hex(opts.color);
-    if (!out) return false;
-    var d = use.inner && zd ? g.d2 : null;
-    if (d) {
-      var two = !!(d.valuesB && d.mix > 0), tiles = bindModel(gl, u, layer, D2_NAMES, 0, d.values, two ? d.valuesB : d.values, zd.tex, d.box);
-      gl.uniform2f(u.u_tiles, tiles[0], tiles[1]);
-      gl.uniform1f(u.u_mix, two ? d.mix : 0);
-    }
-    gl.uniform1f(u.u_d2, d ? 1 : 0);
+    var q = parts(g, sh), dm = boxOf(MODEL), c = F.hex(opts.color);
+    if (!q.d2 && !q.eu && !q.ec) return false;
+    if (q.d2) bindGrid(gl, u, layer, D2_NAMES, 0, q.d2, surfaces[MODEL], '');
+    gl.uniform1f(u.u_d2, q.wD);
     gl.uniform2f(u.u_size, dm.nx, dm.ny);
     gl.uniform4f(u.u_box, dm.west, dm.south, dm.dLon, dm.dLat);
     relief.bind(gl, u, layer, 7);
-    var e = out.g, em = e.box, et = bindModel(gl, u, layer, EU_NAMES, 8, e.values, e.valuesB && e.mix > 0 ? e.valuesB : e.values, out.z.tex, em);
-    gl.uniform2f(u.u_etiles, et[0], et[1]);
-    gl.uniform1f(u.u_emix, e.valuesB && e.mix > 0 ? e.mix : 0);
-    gl.uniform1f(u.u_eu, 1);
-    gl.uniform2f(u.u_esize, em.nx, em.ny);
-    gl.uniform4f(u.u_ebox, em.west, em.south, em.dLon, em.dLat);
+    // Around ICON-D2: ICON-EU on units 8 to 14, ECMWF on 15 to 21; with
+    // two models only, the one of them in full on 8 to 14.
+    var wE = 0, ecOn = 0, edge = EU_BOX;
+    if (THREE) {
+      if (q.eu && q.wE > 0) { bindGrid(gl, u, layer, EU_NAMES, 8, q.eu, surfaces[EU_MODEL], 'e'); wE = q.wE; }
+      if (q.ec) { bindGrid(gl, u, layer, EC_NAMES, 15, q.ec, surfaces[EC_MODEL], 'f'); ecOn = 1; }
+    } else if (q.eu && q.wE > 0 && (q.wE >= 1 || !q.ec)) {
+      bindGrid(gl, u, layer, EU_NAMES, 8, q.eu, surfaces[EU_MODEL], 'e'); wE = q.wE;
+    } else if (q.ec) {
+      bindGrid(gl, u, layer, EU_NAMES, 8, q.ec, surfaces[EC_MODEL], 'e'); wE = 1; edge = EC_BOX;
+    }
+    gl.uniform1f(u.u_eu, wE);
+    gl.uniform1f(u.u_ec, ecOn);
+    if (!wE) {
+      gl.uniform2f(u.u_esize, edge.nx, edge.ny);
+      gl.uniform4f(u.u_ebox, edge.west, edge.south, edge.dLon, edge.dLat);
+    }
     gl.uniform3f(u.u_col, c[0] / 255, c[1] / 255, c[2] / 255);
     gl.uniform1f(u.u_opacity, opts.opacity * layer.fade);
     gl.uniform1f(u.u_lines, opts.limits ? 1 : 0);
-    var l2 = F.hex(opts.d2Line), le = F.hex(out.model === 'eu' ? opts.euLine : opts.ecLine);
+    var use = inUse(g);
+    var l2 = F.hex(opts.d2Line), le = F.hex(use.outer === 'eu' ? opts.euLine : opts.ecLine);
     gl.uniform3f(u.u_lineD2, l2[0] / 255, l2[1] / 255, l2[2] / 255);
     gl.uniform3f(u.u_lineEU, le[0] / 255, le[1] / 255, le[2] / 255);
-    showModels(o, { inner: d ? 'd2' : null, outer: out.model });
+    showModels(o, use);
     layer.drawn = sh.version;
     return true;
   }
@@ -658,11 +791,19 @@ var WidgetFog = (function () {
   function fogAt(lat, lon) {
     var t = track(), l = t && t.layer, g = l && l.grid;
     if (!g) return null;
-    var use = inUse(g), out = outerOf(g, l.shown, use);
-    var p = pickColumn(use.inner ? g.d2 : null, ground(MODEL), out && out.g, out && out.z.values, lat, lon, out && out.model);
-    if (!p) return null;
-    var h = relief.at(lat, lon), s = value(p.c, isFinite(h) ? h : p.c.z0);
-    return { chance: chance(s), sat: s, ground: h, z0: p.c.z0, model: p.model };
+    var q = parts(g, null), h = relief.at(lat, lon), cols = {}, any = null;
+    function col(k, gr, model) {
+      var c = gr && columnAt(gr, ground(model), lat, lon);
+      if (!c) return null;
+      var hh = isFinite(h) ? h : c.z0, s = value(c, hh);
+      cols[k] = { s: s, z0: c.z0 };
+      if (!any) any = cols[k];
+      return chance(s);
+    }
+    var aD = q.wD > 0 ? col('d2', q.d2, MODEL) : null, aE = q.wE > 0 ? col('eu', q.eu, EU_MODEL) : null, aC = col('ec', q.ec, EC_MODEL);
+    if (aD == null && aE == null && aC == null) return null;
+    var main = aD != null && q.wD >= 0.5 ? 'd2' : aE != null && (q.wE >= 0.5 || aC == null) ? 'eu' : aC != null ? 'ec' : aD != null ? 'd2' : 'eu';
+    return { chance: blend(aD, q.wD, aE, q.wE, aC), sat: cols[main].s, ground: h, z0: cols[main].z0, model: main };
   }
   window.fogAt = fogAt;
   var FOG = '<svg viewBox="0 0 16 16" width="20" height="20"><path d="M2 5h12M1 8h14M3 11h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>';
