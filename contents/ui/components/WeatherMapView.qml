@@ -1309,7 +1309,7 @@ Item {
             "humidity": i18n("Humidity"),
             "dewpoint": i18n("Dew point"),
             "fogChance": i18nc("@label legend of the fog layer", "Fog chance"),
-            "fogReadout": i18nc("@label chance of fog at the map pointer, %1 a percentage; %2 how often the layer was right when it showed fog that far ahead, a percentage", "Fog: %1 (accuracy %2)"),
+            "fogReadout": i18nc("@label chance of fog at the map pointer, %1 a percentage; %2 how often the layer was right when it showed fog that far ahead, a percentage", "Fog: %1 (accuracy %2)", "%1", "%2"),
             "fogCoarse": i18nc("@label legend of the fog layer: the model drawn past ICON's files", "ECMWF 25 km, coarser"),
             "stratusTop": i18nc("@label low cloud at the map pointer, %1 its top", "Low cloud, top about %1"),
             "stratusUnder": i18nc("@label the map pointer is under the low cloud, %1 its top", "Under the low cloud (top about %1)"),
