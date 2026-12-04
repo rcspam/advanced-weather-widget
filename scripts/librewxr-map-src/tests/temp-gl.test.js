@@ -255,3 +255,18 @@ test('GLLayer, in color as before: blending on, the depth test off', () => {
   assert.ok(names.includes('disable:DEPTH_TEST'));
   assert.ok(!names.some((n) => n.startsWith('colorMask')));
 });
+
+test('patchBox: the view and half of it more on each side, none for a pole or half the world', () => {
+  const mercY = (lat) => (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2;
+  const b = GL.patchBox(47.85, 47.70, 6.79, 7.07);
+  const x0 = (6.79 + 180) / 360, x1 = (7.07 + 180) / 360, y0 = mercY(47.85), y1 = mercY(47.70);
+  near(b[0], x0 - (x1 - x0) / 2, 1e-12, 'west');
+  near(b[2], x1 + (x1 - x0) / 2, 1e-12, 'east');
+  near(b[1], y0 - (y1 - y0) / 2, 1e-12, 'north');
+  near(b[3], y1 + (y1 - y0) / 2, 1e-12, 'south');
+  assert.equal(GL.patchBox(85, 60, 0, 40), null);
+  assert.equal(GL.patchBox(10, -10, -100, 100), null);
+  const v = GL.patchVertices(b), last = v.length - 3;
+  near(v[0], b[0], 1e-7); near(v[1], b[1], 1e-7); near(v[last], b[2], 1e-7); near(v[last + 1], b[3], 1e-7);
+  assert.equal(v[2], 0);
+});
