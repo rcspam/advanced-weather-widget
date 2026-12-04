@@ -56,6 +56,7 @@ GLUE_CLOUDS_TOKEN = "/*@__WIDGET_GLUE_CLOUDS__*/"
 GLUE_HUMIDITY_TOKEN = "/*@__WIDGET_GLUE_HUMIDITY__*/"
 GLUE_FOG_TOKEN = "/*@__WIDGET_GLUE_FOG__*/"
 GLUE_STRATUS_TOKEN = "/*@__WIDGET_GLUE_STRATUS__*/"
+GLUE_WEBCAMS_TOKEN = "/*@__WIDGET_GLUE_WEBCAMS__*/"
 
 # Vendored in this repository under scripts/librewxr-map-src/. shell.html is
 # the assembly base and carries no token of its own; the remaining fragments
@@ -98,6 +99,7 @@ PAGES = [
         ("glue-humidity.js", GLUE_HUMIDITY_TOKEN),
         ("glue-fog.js", GLUE_FOG_TOKEN),
         ("glue-stratus.js", GLUE_STRATUS_TOKEN),
+        ("glue-webcams.js", GLUE_WEBCAMS_TOKEN),
     ]),
     ("librewxr-map-leaflet.html", "shell.html", LOCAL_SOURCES[1:]),
 ]
