@@ -256,6 +256,22 @@ test('GLLayer, in color as before: blending on, the depth test off', () => {
   assert.ok(!names.some((n) => n.startsWith('colorMask')));
 });
 
+test('GLLayer added again without onRemove (a new base map): its view mesh drawn from the new buffer', () => {
+  const l = new GL.GLLayer('lv-x', GL.FS_HEAD + 'void main() {}', () => true), gl = fakeWebGL();
+  const map = { getZoom: () => 10, getBounds: () => ({ getNorth: () => 48.2, getSouth: () => 48.0, getWest: () => 6.9, getEast: () => 7.1 }) };
+  l.onAdd(map, gl);
+  l.render(gl, args('globe'));
+  const oldPvbo = l.pvbo;
+  l.onAdd(map, gl);
+  const from = gl.calls.length;
+  l.render(gl, args('globe'));
+  assert.notEqual(l.pvbo, oldPvbo);
+  assert.ok(gl.calls.some((c) => c[0] === 'deleteBuffer' && c[1] === oldPvbo), 'the old buffer let go');
+  const after = gl.calls.slice(from);
+  assert.ok(after.some((c) => c[0] === 'bindBuffer' && c[1] === 'ARRAY_BUFFER' && c[2] === l.pvbo
+    && after.indexOf(c) > after.findIndex((d) => d[0] === 'createVertexArray')), 'a VAO on the new buffer');
+});
+
 test('patchBox: the view and half of it more on each side, none for a pole or half the world', () => {
   const mercY = (lat) => (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2;
   const b = GL.patchBox(47.85, 47.70, 6.79, 7.07);
