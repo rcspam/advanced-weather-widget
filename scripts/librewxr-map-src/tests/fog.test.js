@@ -242,3 +242,65 @@ test('accuracy: by how far ahead the hour shown is', () => {
   assert.equal(F.accuracy(now + 48 * h, now), 30);
   assert.equal(F.accuracy(now + 51 * h, now), 15);
 });
+
+// ICON-EU's low levels (webcams of Europe, 27 Nov. to 4 Dec. 2026: the
+// stratus of the hills between 2 m and 850 hPa).
+test('ICON-EU reads 950 and 925 hPa besides; ICON-D2 and ECMWF the 8 variables', () => {
+  const eu = F.varsOf('dwd_icon_eu');
+  assert.deepEqual(eu.slice(0, 8), F.VARS);
+  assert.deepEqual(eu.slice(8), ['relative_humidity_950hPa', 'temperature_950hPa', 'relative_humidity_925hPa', 'temperature_925hPa']);
+  assert.deepEqual(F.varsOf('dwd_icon_d2'), F.VARS);
+  assert.deepEqual(F.varsOf('ecmwf_ifs025'), F.VARS);
+});
+
+test('the height of a low level: down from 850 hPa through a layer 3 K warmer', () => {
+  const z = F.lowHeight(1450, 0, 950);
+  near(z, 1450 - 287.05 / 9.80665 * 276.15 * Math.log(950 / 850), 1e-6);
+  near(z, 551, 5);
+  assert.ok(F.lowHeight(1450, 0, 925) > z && F.lowHeight(1450, 0, 925) < 1450);
+});
+
+test('a file of ICON-EU packed: the saturation at 950 and 925 hPa, a byte each a cell', () => {
+  const nx = 5, ny = 3, n = nx * ny, fill = (v) => new Float32Array(n).fill(v);
+  const data = [fill(95), fill(-8), fill(90), fill(60), fill(40), fill(1450), fill(-6), fill(-15), fill(97), fill(-3), fill(88), fill(-5)];
+  data[8][4] = NaN;
+  const parts = F.pack(data, fill(600), nx, ny);
+  assert.equal(parts.length, 3);
+  assert.ok(parts[2] instanceof Uint8Array && parts[2].length === 2 * n);
+  near(parts[2][0] / 2, F.sat(97, -3), 0.26, '950 hPa');
+  near(parts[2][1] / 2, F.sat(88, -5), 0.26, '925 hPa');
+  assert.equal(parts[2][8], 255);
+  const u = F.unpack(parts);
+  assert.equal(u.low, parts[2]);
+  assert.equal(F.pack(data.slice(0, 8), fill(600), nx, ny).length, 2, 'ICON-D2: two parts as before');
+  assert.equal(F.unpack(F.pack(data.slice(0, 8), fill(600), nx, ny)).low, undefined);
+});
+
+test('the profile through the low levels: the stratus of a hill under 850 hPa seen', () => {
+  // An inversion (no lifting): ground 300 m, 850 hPa at 1450 m.
+  const base = { z0: 300, s2: 90, t2: 0, s850: 70, z850: 1450, t850: 5, z700: 3000, z600: 4200, s700: 50, s600: 40 };
+  const z950 = F.lowHeight(1450, 5, 950), z925 = F.lowHeight(1450, 5, 925);
+  const lin = 90 + (70 - 90) * (z925 - 302) / (1450 - 302);
+  near(F.value(base, z925), lin, 1e-9, 'without them, linear to 850 hPa');
+  const c = Object.assign({ s950: 100, s925: 104 }, base);
+  near(F.value(c, z950), 100, 1e-6);
+  near(F.value(c, z925), 104, 1e-6);
+  near(F.value(c, (z950 + z925) / 2), 102, 1e-6);
+  near(F.value(c, (z925 + 1450) / 2), (104 + 70) / 2, 1e-6);
+  near(F.value(c, 302), 90, 1e-9);
+  // A level under the model's ground is left out, one without a value too.
+  const hh = (702 + z925) / 2;
+  near(F.value(Object.assign({}, c, { z0: 700 }), hh), 90 + (104 - 90) * (hh - 702) / (z925 - 702), 1e-6);
+  near(F.value(Object.assign({}, c, { s950: NaN }), z925), 104, 1e-6);
+});
+
+test('the column of ICON-EU brings its low levels, ICON-D2 none', () => {
+  const nx = 10, ny = 10, n = nx * ny, f = (v) => new Float32Array(n).fill(v);
+  const data = [95, 5, 90, 60, 40, 1450, 1, -6, 99, 2, 101, 1].map((v) => f(v));
+  const eu = { box: { nx, ny, west: 4, south: 44, dLon: 0.5, dLat: 0.5 }, values: F.unpack(F.pack(data, f(300), nx, ny)) };
+  const c = F.columnAt(eu, f(300), 46, 6);
+  near(c.s950, F.sat(99, 2), 0.26); near(c.s925, F.sat(101, 1), 0.26);
+  const d2 = { box: eu.box, values: F.unpack(F.pack(data.slice(0, 8), f(300), nx, ny)) };
+  const cd = F.columnAt(d2, f(300), 46, 6);
+  assert.ok(!('s950' in cd) && !('s925' in cd));
+});
