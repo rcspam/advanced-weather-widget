@@ -245,6 +245,8 @@
     <entry name="librewxrMapCities"     type="Bool"><default>true</default></entry>
     <!-- The Sun and the Moon drawn around the globe (MapLibre page), switched in the map's settings -->
     <entry name="librewxrGlobeSky"      type="Bool"><default>true</default></entry>
+    <!-- The distance scale at the bottom of the map (MapLibre page), switched in the map's settings -->
+    <entry name="librewxrMapScale"      type="Bool"><default>true</default></entry>
     <!-- Brightness of the lights of the towns on the night side (MapLibre page), percent; 0 for none -->
     <entry name="librewxrRimGlow"       type="Int"><default>60</default><min>0</min><max>100</max></entry>
     <!-- The Moon around the globe (MapLibre page): its distance from the Earth's centre in

@@ -151,6 +151,9 @@ Item {
     readonly property bool mapCitiesOn: Plasmoid.configuration.librewxrMapCities !== false
     // The stars, the Sun and the Moon around the globe (one setting of the column).
     readonly property bool globeSkyOn: Plasmoid.configuration.librewxrGlobeSky !== false
+    // The distance scale at the bottom of the map, in miles where the wind is in mph.
+    readonly property bool mapScaleOn: Plasmoid.configuration.librewxrMapScale !== false
+    readonly property string mapScale: !mapScaleOn ? "off" : windUnit === "mph" ? "imperial" : "metric"
     // The box of the layers still loading (LoadBox), at the bottom left.
     readonly property bool loadBoxOn: Plasmoid.configuration.weatherMapLoadBox !== false
     readonly property int tempOpacity: Plasmoid.configuration.librewxrTempOpacity >= 0 ? Plasmoid.configuration.librewxrTempOpacity : 45
@@ -643,6 +646,7 @@ Item {
         if (save)
             Plasmoid.configuration.librewxrMapLinesWidth = v;
     }
+    function setMapScale(on) { Plasmoid.configuration.librewxrMapScale = on; }
     function setLoadBox(on) { Plasmoid.configuration.weatherMapLoadBox = on; }
     function setGlobeSky(on) {
         Plasmoid.configuration.librewxrGlobeSky = on;
@@ -1390,7 +1394,7 @@ Item {
             ["tempopacity", tempOpacity], ["tempstep", tempStep], ["tempunit", tempUnit], ["lines", mapLinesOn ? 1 : 0], ["lineswidth", mapLinesWidth], ["cities", mapCitiesOn ? 1 : 0], ["sky", globeSkyOn ? 1 : 0], ["lights", nightLights], ["lightsdensity", nightLightsDensity], ["rim", rimGlow], ["moondist", moonCustom ? moonDistance : moonDrawnDistance], ["moonsize", moonCustom ? moonSize : moonDrawnSize],
             ["windunit", windUnit], ["cells", activeCells], ["alerts", alertsOn ? 1 : 0], ["smooth", smoothOn ? 1 : 0],
             ["snow", snowOn ? 1 : 0], ["format", tileFormat], ["tilesize", tileSizeChoice], ["theme", mapTheme], ["server", serverUrl],
-            ["hour12", is24h ? 0 : 1], ["dtfmt", weatherRoot ? weatherRoot.dateTimeSpec : ""], ["locale", Qt.locale().name.replace("_", "-")],
+            ["scale", mapScale], ["hour12", is24h ? 0 : 1], ["dtfmt", weatherRoot ? weatherRoot.dateTimeSpec : ""], ["locale", Qt.locale().name.replace("_", "-")],
             ["strings", JSON.stringify(strings)], ["bg", radarRoot._bgOverride !== "" ? radarRoot._bgOverride : mapBackground], ["bglist", backgroundChoices.toJson()],
             ["font", Kirigami.Theme.defaultFont.family || ""]
         ];
@@ -2043,6 +2047,9 @@ Item {
                         }
                         function onProjectionChanged() {
                             radarRoot.call("setProjection", radarRoot.projection);
+                        }
+                        function onMapScaleChanged() {
+                            radarRoot.call("setMapScale", radarRoot.mapScale);
                         }
                         function onDayNightChanged() {
                             radarRoot.call("setDayNight", radarRoot.dayNight);

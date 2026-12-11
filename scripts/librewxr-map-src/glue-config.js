@@ -154,6 +154,8 @@ var LINES_WIDTH_INIT = PARAMS.get('lineswidth');
 var CITIES_INIT = PARAMS.get('cities') !== '0';
 // The Sun and the Moon around the globe, from the widget's settings.
 var SKY_INIT = PARAMS.get('sky') !== '0';
+// The distance scale: 'metric', 'imperial' or 'off'.
+var SCALE_INIT = PARAMS.get('scale') || 'metric';
 var TEMP_PALETTE_PARAM = PARAMS.get('temppalette') || '';
 var TEMP_OPACITY = PARAMS.get('tempopacity');
 var TEMP_STEP = PARAMS.get('tempstep');

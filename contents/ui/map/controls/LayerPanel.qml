@@ -643,6 +643,16 @@ Rectangle {
                                 checked = Qt.binding(function () { return panel.map.globeSkyOn; });
                             }
                         }
+                        // The distance scale at the bottom of the map.
+                        MapSwitch {
+                            own: panel.map.ownControls
+                            text: i18nc("@option:check distance scale of a map", "Scale bar")
+                            checked: panel.map.mapScaleOn
+                            onToggled: {
+                                panel.map.setMapScale(checked);
+                                checked = Qt.binding(function () { return panel.map.mapScaleOn; });
+                            }
+                        }
                         // The Sun's light through the air at the globe's edge, when
                         // it stands behind the Earth: with the stars, the Sun and the Moon.
                         SliderSetting {

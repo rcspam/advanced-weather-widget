@@ -132,6 +132,27 @@
       body[data-theme="dark"] .maplibregl-ctrl-group .maplibregl-ctrl-icon {
         filter: invert(1) brightness(0.85);
       }
+      /* The distance scale left of the (i) button, over it when the credits
+         open take the width. */
+      .maplibregl-ctrl-bottom-right {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        max-width: calc(100% - (var(--aww-inset, 0px) + var(--aww-edge-x, 0px)) / var(--aww-scale, 1));
+      }
+      /* The distance scale: full size whatever --aww-scale is (its length is
+         a distance), its figures alone follow it. */
+      .maplibregl-ctrl-scale {
+        zoom: calc(1 / var(--aww-scale, 1));
+        text-align: right;   /* its right end stays put as its length changes */
+        font-variant-numeric: tabular-nums;
+        font-size: calc(12px * var(--aww-scale, 1));
+        line-height: 1.3;
+        background: color-mix(in srgb, var(--btn-bg) 75%, transparent);
+        border-color: var(--text-secondary);
+        color: var(--text);
+      }
       /* Credits folded behind the (i) button, in the page's colors. */
       .maplibregl-ctrl-attrib.maplibregl-compact {
         background: var(--btn-bg);
