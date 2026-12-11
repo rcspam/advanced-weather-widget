@@ -633,6 +633,16 @@ Rectangle {
                                 checked = Qt.binding(function () { return panel.map.mapCitiesOn; });
                             }
                         }
+                        // The search's button, on the map.
+                        MapSwitch {
+                            own: panel.map.ownControls
+                            text: i18n("Place search")
+                            checked: panel.map.mapSearchOn
+                            onToggled: {
+                                panel.map.setMapSearch(checked);
+                                checked = Qt.binding(function () { return panel.map.mapSearchOn; });
+                            }
+                        }
                         // The stars, the Sun and the Moon around the globe, together.
                         MapSwitch {
                             own: panel.map.ownControls

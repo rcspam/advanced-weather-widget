@@ -152,6 +152,8 @@ var LINES_INIT = PARAMS.get('lines') !== '0';
 var LINES_WIDTH_INIT = PARAMS.get('lineswidth');
 // The names of the big cities over the color layers; on unless the widget says no.
 var CITIES_INIT = PARAMS.get('cities') !== '0';
+// The place search's button, on unless the widget says no.
+var SEARCH_INIT = PARAMS.get('search') !== '0';
 // The Sun and the Moon around the globe, from the widget's settings.
 var SKY_INIT = PARAMS.get('sky') !== '0';
 var TEMP_PALETTE_PARAM = PARAMS.get('temppalette') || '';
